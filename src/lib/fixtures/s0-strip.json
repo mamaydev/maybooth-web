@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "id": "s0-strip",
+  "canvas": { "width": 120, "height": 240, "background": "#FFF4E6" },
+  "slots": [
+    { "source": "frame-1", "x": 12, "y": 12, "width": 96, "height": 56 },
+    { "source": "frame-2", "x": 12, "y": 84, "width": 96, "height": 56 },
+    { "source": "frame-3", "x": 12, "y": 156, "width": 96, "height": 56 }
+  ]
+}

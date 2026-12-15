@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.svelte-kit/
+
+# Browser test output
+playwright-report/
+test-results/
+blob-report/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Editor and OS noise
+.DS_Store
