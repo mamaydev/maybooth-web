@@ -7,17 +7,9 @@
     classifyCameraError,
     remainingShots
   } from '../camera/camera';
+  import type { Catalog } from '../catalog/types';
   import { captureVideoFrame } from '../camera/capture';
   import { copy } from '../copy/id';
-  import { findDesign, stripDesigns } from '../designs';
-  import {
-    backdropSpecs,
-    filterSpecs,
-    findBackdrop,
-    findFilter,
-    findPaper,
-    paperSpecs
-  } from '../renderer/looks';
   import {
     addFrame,
     removeFrame,
@@ -46,10 +38,11 @@
 
   interface Props {
     initialInput: 'camera' | 'upload';
+    catalog: Catalog;
     onback: () => void;
   }
 
-  let { initialInput, onback }: Props = $props();
+  let { initialInput, catalog, onback }: Props = $props();
 
   // svelte-ignore state_referenced_locally
   let inputMode = $state<'camera' | 'upload'>(initialInput);
@@ -59,9 +52,11 @@
   let mirror = $state(SESSION_DEFAULTS.mirror);
   let facing = $state<Facing>(SESSION_DEFAULTS.facing);
   let sound = $state(SESSION_DEFAULTS.sound);
-  let selectedDesignId = $state(stripDesigns[0]?.id ?? '');
+  // svelte-ignore state_referenced_locally
+  let selectedDesignId = $state(catalog.designs[0]?.id ?? '');
   let selectedPaperId = $state<string | null>(null);
-  let selectedFilterId = $state(filterSpecs[0]?.id ?? '');
+  // svelte-ignore state_referenced_locally
+  let selectedFilterId = $state(catalog.filters[0]?.id ?? '');
   let selectedBackdropId = $state<string | null>(null);
 
   let cameraState = $state<CameraState>('idle');
@@ -101,6 +96,27 @@
   $effect(() => {
     if (selectedIndex !== null && selectedIndex >= frames.length) {
       selectedIndex = null;
+    }
+  });
+
+  $effect(() => {
+    if (!catalog.designs.some((design) => design.id === selectedDesignId)) {
+      selectedDesignId = catalog.designs[0]?.id ?? '';
+    }
+    if (
+      selectedPaperId !== null &&
+      !catalog.papers.some((paper) => paper.id === selectedPaperId)
+    ) {
+      selectedPaperId = null;
+    }
+    if (!catalog.filters.some((filter) => filter.id === selectedFilterId)) {
+      selectedFilterId = catalog.filters[0]?.id ?? '';
+    }
+    if (
+      selectedBackdropId !== null &&
+      !catalog.backdrops.some((backdrop) => backdrop.id === selectedBackdropId)
+    ) {
+      selectedBackdropId = null;
     }
   });
 
@@ -458,9 +474,9 @@
     }
     frames = [];
     selectedIndex = null;
-    selectedDesignId = stripDesigns[0]?.id ?? '';
+    selectedDesignId = catalog.designs[0]?.id ?? '';
     selectedPaperId = null;
-    selectedFilterId = filterSpecs[0]?.id ?? '';
+    selectedFilterId = catalog.filters[0]?.id ?? '';
     selectedBackdropId = null;
     targetCount = SESSION_DEFAULTS.targetCount;
     timerSeconds = SESSION_DEFAULTS.timerSeconds;
@@ -487,7 +503,7 @@
   }
 
   function selectDesign(id: string): void {
-    const design = findDesign(id);
+    const design = catalog.designs.find((entry) => entry.id === id);
     if (!design || design.id === selectedDesignId) {
       return;
     }
@@ -506,7 +522,7 @@
       error = '';
       return;
     }
-    const paper = findPaper(id);
+    const paper = catalog.papers.find((entry) => entry.id === id);
     if (!paper || paper.id === selectedPaperId) {
       return;
     }
@@ -516,7 +532,7 @@
   }
 
   function selectFilter(id: string): void {
-    const filter = findFilter(id);
+    const filter = catalog.filters.find((entry) => entry.id === id);
     if (!filter || filter.id === selectedFilterId) {
       return;
     }
@@ -535,7 +551,7 @@
       error = '';
       return;
     }
-    const backdrop = findBackdrop(id);
+    const backdrop = catalog.backdrops.find((entry) => entry.id === id);
     if (!backdrop || backdrop.id === selectedBackdropId) {
       return;
     }
@@ -623,12 +639,12 @@
       </section>
 
       <StripStudio
-        designs={stripDesigns}
+        designs={catalog.designs}
         selectedId={selectedDesignId}
         photos={stripPhotos}
-        papers={paperSpecs}
-        filters={filterSpecs}
-        backdrops={backdropSpecs}
+        papers={catalog.papers}
+        filters={catalog.filters}
+        backdrops={catalog.backdrops}
         {selectedPaperId}
         {selectedFilterId}
         {selectedBackdropId}
