@@ -54,6 +54,7 @@ describe('katalog bawaan dan fixture kontrak', () => {
     expect(catalog).not.toBeNull();
     expect(catalog?.source).toBe('api');
     expect(catalog?.designs.map((design) => design.id)).toEqual(['klasik-kertas']);
+    expect(catalog?.designs[0]?.variants['2']?.slots).toHaveLength(2);
     expect(catalog?.papers.map((paper) => paper.id)).toEqual(['kertas-putih']);
     expect(catalog?.filters.map((filter) => filter.id)).toEqual(['asli']);
     expect(catalog?.backdrops.map((backdrop) => backdrop.id)).toEqual(['latar-krem']);
@@ -123,6 +124,14 @@ describe('katalog bawaan dan fixture kontrak', () => {
     ['desain tanpa varian 4', (doc) => {
       const variants = specOf(itemsOf(doc)[0]!).variants as JsonObject;
       delete variants['4'];
+    }],
+    ['desain dengan kunci varian asing', (doc) => {
+      const variants = specOf(itemsOf(doc)[0]!).variants as JsonObject;
+      variants['5'] = variants['4'];
+    }],
+    ['varian 2 dengan jumlah slot salah', (doc) => {
+      const variants = specOf(itemsOf(doc)[0]!).variants as Record<string, JsonObject>;
+      (variants['2']?.slots as unknown[]).pop();
     }],
     ['versi spec desain salah', (doc) => {
       specOf(itemsOf(doc)[0]!).version = 1;

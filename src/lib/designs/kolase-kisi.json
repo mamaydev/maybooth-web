@@ -3,6 +3,52 @@
   "id": "kolase-kisi",
   "name": "Kolase Kisi",
   "variants": {
+    "2": {
+      "canvas": {
+        "width": 900,
+        "height": 2700,
+        "background": "#E8F1EA"
+      },
+      "slots": [
+        {
+          "source": "frame-1",
+          "x": 60,
+          "y": 60,
+          "width": 780,
+          "height": 1260,
+          "placeholder": "#BFD8C8"
+        },
+        {
+          "source": "frame-2",
+          "x": 60,
+          "y": 1380,
+          "width": 780,
+          "height": 1260,
+          "placeholder": "#C8BFD8"
+        }
+      ],
+      "decorations": [],
+      "overlays": [
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 60,
+          "width": 780,
+          "height": 1260,
+          "lineWidth": 6,
+          "color": "#2F5D50"
+        },
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 1380,
+          "width": 780,
+          "height": 1260,
+          "lineWidth": 6,
+          "color": "#2F5D50"
+        }
+      ]
+    },
     "3": {
       "canvas": {
         "width": 900,

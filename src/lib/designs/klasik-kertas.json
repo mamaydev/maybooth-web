@@ -3,6 +3,87 @@
   "id": "klasik-kertas",
   "name": "Klasik Kertas",
   "variants": {
+    "2": {
+      "canvas": {
+        "width": 900,
+        "height": 2700,
+        "background": "#F7F1E3"
+      },
+      "slots": [
+        {
+          "source": "frame-1",
+          "x": 60,
+          "y": 405,
+          "width": 780,
+          "height": 900,
+          "placeholder": "#D9C7B8"
+        },
+        {
+          "source": "frame-2",
+          "x": 60,
+          "y": 1395,
+          "width": 780,
+          "height": 900,
+          "placeholder": "#D9C7B8"
+        }
+      ],
+      "decorations": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "width": 900,
+          "height": 14,
+          "color": "#2B2B2B"
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 2686,
+          "width": 900,
+          "height": 14,
+          "color": "#2B2B2B"
+        }
+      ],
+      "overlays": [
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 405,
+          "width": 780,
+          "height": 900,
+          "lineWidth": 6,
+          "color": "#2B2B2B"
+        },
+        {
+          "type": "stroke",
+          "x": 50,
+          "y": 395,
+          "width": 800,
+          "height": 920,
+          "lineWidth": 2,
+          "color": "#FFFFFF"
+        },
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 1395,
+          "width": 780,
+          "height": 900,
+          "lineWidth": 6,
+          "color": "#2B2B2B"
+        },
+        {
+          "type": "stroke",
+          "x": 50,
+          "y": 1385,
+          "width": 800,
+          "height": 920,
+          "lineWidth": 2,
+          "color": "#FFFFFF"
+        }
+      ]
+    },
     "3": {
       "canvas": {
         "width": 900,

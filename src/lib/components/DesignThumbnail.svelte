@@ -1,12 +1,13 @@
 <script lang="ts">
   import { drawStrip } from '../renderer/draw-strip';
-  import type { StripDesign } from '../renderer/strip-spec';
+  import type { PhotoCount, StripDesign } from '../renderer/strip-spec';
 
   interface Props {
     design: StripDesign;
+    photoCount?: PhotoCount;
   }
 
-  let { design }: Props = $props();
+  let { design, photoCount = 4 }: Props = $props();
   let canvasEl: HTMLCanvasElement | undefined = $state();
 
   $effect(() => {
@@ -14,9 +15,13 @@
     if (!target) {
       return;
     }
+    const count: PhotoCount =
+      photoCount === 2 || photoCount === 3 || photoCount === 4
+        ? photoCount
+        : 4;
     drawStrip(target, {
       design,
-      photoCount: 4,
+      photoCount: count,
       photos: [],
       images: {},
       scale: 120 / 900

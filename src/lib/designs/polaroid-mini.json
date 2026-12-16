@@ -3,6 +3,87 @@
   "id": "polaroid-mini",
   "name": "Polaroid Mini",
   "variants": {
+    "2": {
+      "canvas": {
+        "width": 900,
+        "height": 2700,
+        "background": "#FFFDF8"
+      },
+      "slots": [
+        {
+          "source": "frame-1",
+          "x": 90,
+          "y": 500,
+          "width": 720,
+          "height": 720,
+          "placeholder": "#E8D8C8"
+        },
+        {
+          "source": "frame-2",
+          "x": 90,
+          "y": 1480,
+          "width": 720,
+          "height": 720,
+          "placeholder": "#D8E8D8"
+        }
+      ],
+      "decorations": [
+        {
+          "type": "rect",
+          "x": 72,
+          "y": 482,
+          "width": 756,
+          "height": 774,
+          "color": "#FFFFFF"
+        },
+        {
+          "type": "rect",
+          "x": 72,
+          "y": 1462,
+          "width": 756,
+          "height": 774,
+          "color": "#FFFFFF"
+        }
+      ],
+      "overlays": [
+        {
+          "type": "stroke",
+          "x": 90,
+          "y": 500,
+          "width": 720,
+          "height": 720,
+          "lineWidth": 2,
+          "color": "#D8D2C6"
+        },
+        {
+          "type": "line",
+          "x1": 90,
+          "y1": 1242,
+          "x2": 810,
+          "y2": 1242,
+          "lineWidth": 2,
+          "color": "#E5DED2"
+        },
+        {
+          "type": "stroke",
+          "x": 90,
+          "y": 1480,
+          "width": 720,
+          "height": 720,
+          "lineWidth": 2,
+          "color": "#D8D2C6"
+        },
+        {
+          "type": "line",
+          "x1": 90,
+          "y1": 2222,
+          "x2": 810,
+          "y2": 2222,
+          "lineWidth": 2,
+          "color": "#E5DED2"
+        }
+      ]
+    },
     "3": {
       "canvas": {
         "width": 900,
