@@ -1,8 +1,13 @@
 <script lang="ts">
   import type { BackdropSpec, FilterSpec, PaperSpec } from '../renderer/looks';
   import type { StripDesign, StripPhoto } from '../renderer/strip-spec';
+  import type {
+    StripPreviewState,
+    StripRenderSource
+  } from '../renderer/strip-source';
   import { copy } from '../copy/id';
   import DesignThumbnail from './DesignThumbnail.svelte';
+  import ResultDialog from './ResultDialog.svelte';
   import StripPreview from './StripPreview.svelte';
 
   interface Props {
@@ -37,6 +42,10 @@
     onselectbackdrop
   }: Props = $props();
 
+  let previewReady = $state(false);
+  let previewSource = $state.raw<StripRenderSource | null>(null);
+  let resultOpen = $state(false);
+
   const marker = 'S3_SYNTHETIC_MEDIA_MARKER_4c1e';
   const selected = $derived(designs.find((design) => design.id === selectedId) ?? designs[0]);
   const selectedPaper = $derived(
@@ -59,6 +68,18 @@
       ? copy.stripPreviewLabel(selected.name, photoCount)
       : copy.stripHeading
   );
+
+  function handlePreviewState(state: StripPreviewState): void {
+    previewReady = state.ready;
+    previewSource = state.source;
+  }
+
+  function openResult(): void {
+    if (!ready || !previewReady || !previewSource) {
+      return;
+    }
+    resultOpen = true;
+  }
 
   function backdropStyle(backdrop: BackdropSpec): string {
     const [first, second] = backdrop.colors;
@@ -98,7 +119,17 @@
           paper={selectedPaper}
           filter={selectedFilter}
           backdrop={selectedBackdrop}
+          onstate={handlePreviewState}
         />
+        <button
+          type="button"
+          class="open-result"
+          disabled={!previewReady || !previewSource}
+          data-testid="open-result"
+          onclick={openResult}
+        >
+          {copy.resultOpen}
+        </button>
       {:else}
         <div class="empty">
           <p>{copy.stripEmpty}</p>
@@ -211,6 +242,12 @@
       </fieldset>
     </div>
   </div>
+
+  <ResultDialog
+    open={resultOpen}
+    source={previewSource}
+    onclose={() => (resultOpen = false)}
+  />
 </section>
 
 <style>
@@ -259,7 +296,29 @@
 
   .preview-col {
     display: grid;
-    place-items: center;
+    justify-items: center;
+    align-content: start;
+    gap: var(--space-3);
+  }
+
+  .open-result {
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-md);
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .open-result:hover:not(:disabled) {
+    filter: brightness(1.08);
+  }
+
+  .open-result:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
   }
 
   .empty {

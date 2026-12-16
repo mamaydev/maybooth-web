@@ -19,7 +19,8 @@
     "test:e2e": "npm run build && playwright test"
   },
   "dependencies": {
-    "@mediapipe/tasks-vision": "1.4.0"
+    "@mediapipe/tasks-vision": "1.4.0",
+    "gifenc": "1.0.3"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
