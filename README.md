@@ -1,14 +1,19 @@
 # Maybooth Web
 
-Booth satu perangkat Sprint 4: Svelte 5, TypeScript, dan Vite. Pengguna memilih
+Booth satu perangkat Sprint 5: Svelte 5, TypeScript, dan Vite. Pengguna memilih
 mode, mengambil 1–4 foto lewat kamera atau unggahan, mengatur frame dengan zoom
 dan geser, memilih desain strip, warna kertas, filter, dan latar studio, melihat
 pratinjau 900 × 2700, lalu membuka dialog hasil untuk mengunduh atau membagikan
-PNG, GIF animasi, dan video 5 detik. Seluruh media dan turunannya diproses di
-perangkat; tidak ada unggahan media.
+PNG, GIF animasi, dan video 5 detik. Katalog aktif dimuat asinkron dari
+`GET /api/v1/catalog` dengan batas waktu 3.000 ms dan jatuh ke katalog bawaan
+tanpa menghentikan booth bila API gagal. Footer halaman pilih mode menyediakan
+dialog "Kirim masukan" anonim ke `POST /api/v1/feedback` (JSON tanpa berkas atau
+media). Seluruh media dan turunannya diproses di perangkat; tidak ada unggahan
+media.
 
-Konteks workspace (bukan bagian repo ini): `docs/prd/sprint-4.md`,
-`docs/prd/sprint-3.md`, `docs/prd/sprint-2.md`, `docs/prd/template-spec.md`,
+Konteks workspace (bukan bagian repo ini): `docs/prd/sprint-5.md`,
+`docs/prd/api-contract.md`, `docs/prd/sprint-4.md`, `docs/prd/sprint-3.md`,
+`docs/prd/sprint-2.md`, `docs/prd/template-spec.md`,
 `docs/prd/architecture.md`, `docs/prd/development.md`.
 
 ## Toolchain
@@ -25,7 +30,7 @@ npm ci
 npm run dev        # siapkan aset MediaPipe + Vite di http://127.0.0.1:5173
 npm run check      # svelte-check
 npm run lint       # eslint
-npm run test       # vitest: sesi, unggah, kamera, renderer, look, desain, privasi, ekspor
+npm run test       # vitest: sesi, unggah, kamera, renderer, look, desain, privasi, ekspor, katalog, masukan
 npm run build      # salin WASM MediaPipe + vite build
 npm run test:e2e   # build + Playwright chromium
 ```
@@ -37,11 +42,33 @@ npm run test:e2e   # build + Playwright chromium
 Konfigurasi Chromium memakai kamera palsu (`--use-fake-device-for-media-stream`)
 agar alur izin dan capture dapat diuji tanpa perangkat nyata.
 
-## Struktur Sprint 4
+## Struktur
 
-- `src/lib/components/ModeSelect.svelte` — halaman masuk dan empat kartu mode.
+- `src/App.svelte` — layar pilih mode/booth, state katalog aktif (`builtin`
+  dulu lalu diganti hasil `loadCatalog()`), dan buka/tutup dialog masukan.
+- `src/lib/components/ModeSelect.svelte` — halaman masuk, empat kartu mode, dan
+  tombol "Kirim masukan" di footer.
+- `src/lib/components/FeedbackDialog.svelte` — dialog modal masukan: kategori
+  `Saran`/`Lapor bug`/`Lainnya`, pesan dengan penghitung code point `0/1000`,
+  kontak dan referensi media teks opsional, validasi klien, pemetaan galat
+  `422` per field, `429` + `Retry-After`, galat jaringan/`503` + "Coba lagi",
+  keadaan mengirim/sukses, fokus terperangkap, Esc, dan `aria-live`; tanpa
+  `<input type="file">`.
+- `src/lib/catalog/types.ts`, `builtin.ts` — tipe `Catalog` dan katalog bawaan
+  12 desain, 4 kertas, 8 filter, 12 latar (`source: 'builtin'`).
+- `src/lib/catalog/validate.ts` — validasi ketat envelope `schema_version: 1`,
+  `renderer {strip_spec: 2, look_spec: 1}`, item per jenis, spec v2/look v1,
+  slug unik, konsistensi `id`/`name`/`is_new`, dan kelompok wajib.
+- `src/lib/catalog/api.ts` — `loadCatalog` memakai `GET /api/v1/catalog` tanpa
+  body/kredensial, `AbortController` + timeout 3.000 ms, dan `null` untuk semua
+  kegagalan agar pemanggil memakai katalog bawaan.
+- `src/lib/feedback/api.ts` — normalisasi/validasi masukan dan `submitFeedback`
+  (`application/json`, field kosong dihilangkan, timeout 10 detik, pemetaan
+  `201`/`400`/`413`/`415`/`422`/`429`/`503`/jaringan).
 - `src/lib/components/Booth.svelte` — state sesi, kamera, unggah, capture,
-  editor, reset, pengaturan suara, serta desain/kertas/filter/latar terpilih.
+  editor, reset, pengaturan suara, serta desain/kertas/filter/latar terpilih
+  dari prop `catalog` (pilihan dipertahankan berdasarkan id/slug, jatuh ke item
+  pertama yang sah bila hilang).
 - `src/lib/components/CameraStage.svelte` — keadaan izin/kamera dan pratinjau.
 - `src/lib/components/UploadPanel.svelte` — pemilih 1–4 berkas dan dropzone.
 - `src/lib/components/FrameSlot.svelte`, `FrameEditor.svelte` — frame dan kontrol
@@ -90,8 +117,9 @@ agar alur izin dan capture dapat diuji tanpa perangkat nyata.
 ## Profil uji
 
 Nilai final P-01 dan P-03 tercatat di `docs/prd/sprint-1.md`, P-02 di
-`docs/prd/sprint-2.md`, dan P-04/perluasan P-03 ekspor di
-`docs/prd/sprint-4.md` pada workspace:
+`docs/prd/sprint-2.md`, P-04/perluasan P-03 ekspor di `docs/prd/sprint-4.md`,
+dan P-05 bagian S5 di `docs/prd/sprint-5.md` (kontrak final di
+`docs/prd/api-contract.md` §2.1–2.2) pada workspace:
 
 - Timer 3/5/10 detik, capture 3/4 foto, kamera depan/belakang.
 - JPEG/PNG/WebP, maksimal 20 MB per berkas, maksimal 4 foto per sesi.
@@ -126,6 +154,18 @@ Nilai final P-01 dan P-03 tercatat di `docs/prd/sprint-1.md`, P-02 di
   kembali ke pemicu, navigasi tab panah/Home/End, Esc, `aria-live`, GIF
   Putar/Jeda, dan `prefers-reduced-motion: reduce` memulai GIF dalam keadaan
   dijeda.
+- **Katalog (AC-27/CP-16):** respons sukses mengganti item dan mempertahankan
+  pilihan berdasarkan slug; pilihan yang hilang jatuh ke item pertama yang sah;
+  API mati, timeout 3.000 ms, `503`, HTML, JSON rusak, versi/kind/spec tidak
+  sah, slug duplikat, dan kelompok wajib kosong mempertahankan katalog bawaan
+  tanpa dialog galat; permintaan hanya `GET` tanpa body/kredensial.
+- **Masukan (AC-28/CP-17):** dialog aksesibel dari footer, validasi klien,
+  galat `422` per field tanpa nilai kiriman, sukses `201` + reset, `429` +
+  `Retry-After`, galat jaringan/`503` + "Coba lagi"; JSON tanpa media/berkas dan
+  tanpa `multipart/form-data`.
+- **Privasi S5 (P-05):** request katalog dan masukan tidak membawa media,
+  berkas, cookie, atau Authorization; alur booth dengan katalog aktif tetap 0
+  transfer keluar; kontrol positif marker S5 terbukti gagal.
 
 ## Harness privasi
 
@@ -144,22 +184,30 @@ body request sebelum memblokir transport. Kontrol:
   video, kegagalan encoder GIF + fallback PNG, tutup dialog, reset, dan reload
   tidak menghasilkan request keluar; storage tetap kosong; worker terminated,
   stream berakhir, dan object URL tercabut.
+- **Positif S5** — request sintetis dengan marker S5 dicatat lalu diblokir;
+  audit gagal dan membuktikan harness S5 aktif.
+- **Negatif S5** — katalog API dimuat dan formulir masukan dikirim tanpa media
+  atau berkas; unggah foto dan pratinjau dengan katalog aktif tetap 0 transfer
+  keluar; laporan `p05-s5-privacy-audit.json` mencatat request API tanpa
+  cookie/Authorization/body media.
 
 Marker: `S1_SYNTHETIC_MEDIA_MARKER_c41d` (S1),
-`S3_SYNTHETIC_MEDIA_MARKER_4c1e` (pratinjau look S3), dan
-`S4_SYNTHETIC_MEDIA_MARKER_9b3f` (ekspor S4). Fixture berupa PNG sintetis
-kecil, berkas rusak, teks, dan potret sintetis yang dibuat di halaman; tidak ada
-media nyata, token, atau kredensial.
+`S3_SYNTHETIC_MEDIA_MARKER_4c1e` (pratinjau look S3),
+`S4_SYNTHETIC_MEDIA_MARKER_9b3f` (ekspor S4), dan
+`S5_SYNTHETIC_MEDIA_MARKER_5e2a` (katalog dan masukan S5). Fixture berupa PNG
+sintetis kecil, berkas rusak, teks, dan potret sintetis yang dibuat di halaman;
+tidak ada media nyata, token, atau kredensial.
 
 ## CI
 
 Workflow pull request: `.github/workflows/ci.yml`. Check wajib pada `main`:
 **`web / pr-verify`**. Isinya: `npm ci`, type check, lint, unit test, build, dan
-browser smoke + audit privasi, termasuk matriks 12 desain, 4 warna, filter,
-latar, paritas PNG, fallback latar, performa pratinjau, serta seluruh suite
-ekspor S4 (PNG/GIF/video, benchmark, progres/batal, kegagalan/fallback, Web Share,
-panduan simpan, aksesibilitas, memori, dan audit privasi S4). Branch protection
-aktif dengan mode strict dan `enforce_admins`; PR dengan check gagal tertahan.
+browser e2e + audit privasi, termasuk matriks 12 desain, 4 warna, filter,
+latar, paritas PNG, fallback latar, performa pratinjau, seluruh suite ekspor S4
+(PNG/GIF/video, benchmark, progres/batal, kegagalan/fallback, Web Share, panduan
+simpan, aksesibilitas, memori), serta suite S5 (katalog API + fallback, dialog
+masukan, dan audit privasi katalog/masukan). Branch protection aktif dengan mode
+strict dan `enforce_admins`; PR dengan check gagal tertahan.
 
 ## Verifikasi manual yang tersisa
 

@@ -212,5 +212,52 @@ export const copy = {
     gif: 'Buat GIF',
     video: 'Buat video'
   },
-  resultIdle: 'Pilih tombol di bawah untuk membuat berkas.'
+  resultIdle: 'Pilih tombol di bawah untuk membuat berkas.',
+
+  feedbackOpen: 'Kirim masukan',
+  feedbackTitle: 'Kirim masukan',
+  feedbackDescription:
+    'Masukanmu membantu kami memperbaiki Maybooth. Jangan sertakan data pribadi, foto, atau berkas.',
+  feedbackClose: 'Tutup dialog masukan',
+  feedbackCategoryLegend: 'Kategori',
+  feedbackCategories: {
+    saran: 'Saran',
+    bug: 'Lapor bug',
+    lainnya: 'Lainnya'
+  },
+  feedbackMessageLabel: 'Pesan',
+  feedbackMessageHint:
+    'Jelaskan saran atau kendala yang kamu alami. Baris baru dan tab diperbolehkan.',
+  feedbackMessageCounter: (length: number, max: number) => `${length}/${max}`,
+  feedbackContactLabel: 'Kontak (opsional)',
+  feedbackContactHint: 'Nama atau surel bila kamu bersedia dihubungi.',
+  feedbackMediaLabel: 'Referensi media (opsional)',
+  feedbackMediaHint:
+    'Tulis nama desain atau format sebagai teks rujukan. Jangan menempel tautan atau mengunggah berkas.',
+  feedbackCategoryRequired: 'Pilih kategori masukan.',
+  feedbackCategoryInvalid: 'Kategori tidak dikenali.',
+  feedbackMessageRequired: 'Tulis pesan terlebih dahulu.',
+  feedbackMessageTooLong: 'Pesan maksimal 1000 karakter.',
+  feedbackMessageInvalid: 'Pesan memuat karakter yang tidak didukung.',
+  feedbackContactTooLong: 'Kontak maksimal 200 karakter.',
+  feedbackContactInvalid: 'Kontak memuat karakter yang tidak didukung.',
+  feedbackMediaTooLong: 'Referensi media maksimal 200 karakter.',
+  feedbackMediaInvalid: 'Referensi media memuat karakter yang tidak didukung.',
+  feedbackValidationSummary: 'Periksa kembali isian yang ditandai.',
+  feedbackSubmit: 'Kirim masukan',
+  feedbackSubmitting: 'Mengirim…',
+  feedbackCancel: 'Batal',
+  feedbackRetry: 'Coba lagi',
+  feedbackSuccessTitle: 'Masukan terkirim',
+  feedbackSuccessBody: 'Terima kasih. Masukanmu sudah kami terima.',
+  feedbackSuccessClose: 'Tutup',
+  feedbackRateLimited: (seconds: number) =>
+    `Terlalu banyak masukan. Coba lagi dalam ${seconds} detik.`,
+  feedbackNetworkError:
+    'Masukan belum terkirim karena koneksi bermasalah. Periksa koneksi lalu coba lagi.',
+  feedbackServerError:
+    'Masukan belum dapat disimpan saat ini. Coba lagi beberapa saat lagi.',
+  feedbackTooLarge:
+    'Masukan terlalu besar. Persingkat isian lalu coba lagi.',
+  feedbackGenericError: 'Masukan belum terkirim. Coba lagi.'
 } as const;

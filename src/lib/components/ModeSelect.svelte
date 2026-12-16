@@ -4,9 +4,10 @@
 
   interface Props {
     onselect: (mode: 'camera' | 'upload') => void;
+    onfeedback: () => void;
   }
 
-  let { onselect }: Props = $props();
+  let { onselect, onfeedback }: Props = $props();
 </script>
 
 <main class="page">
@@ -46,7 +47,12 @@
     <p>{copy.modePrivacyNote}</p>
   </aside>
 
-  <footer class="footer">{copy.footer}</footer>
+  <footer class="footer">
+    <p>{copy.footer}</p>
+    <button type="button" class="feedback-link" onclick={onfeedback}>
+      {copy.feedbackOpen}
+    </button>
+  </footer>
 </main>
 
 <style>
@@ -78,8 +84,7 @@
     line-height: 1.15;
   }
 
-  .intro,
-  .footer {
+  .intro {
     margin: 0;
     color: var(--color-ink-muted);
   }
@@ -109,7 +114,30 @@
   }
 
   .footer {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-2);
+  }
+
+  .footer p {
+    margin: 0;
+    color: var(--color-ink-muted);
     font-size: var(--text-sm);
     text-align: center;
+  }
+
+  .feedback-link {
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-accent);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .feedback-link:hover {
+    background: var(--color-accent-soft);
   }
 </style>

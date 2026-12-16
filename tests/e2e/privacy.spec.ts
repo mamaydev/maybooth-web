@@ -18,7 +18,10 @@ import {
 import { waitForStrip } from './support/strip';
 
 const MARKER = 'S1_SYNTHETIC_MEDIA_MARKER_c41d';
+const S5_MARKER = 'S5_SYNTHETIC_MEDIA_MARKER_5e2a';
 const fixture = (name: string): string => path.resolve('tests/e2e/fixtures', name);
+const catalogFixture = (): string =>
+  fs.readFileSync(path.resolve('tests/fixtures/catalog-response.json'), 'utf8');
 
 async function openUpload(page: Page): Promise<void> {
   await page.goto(APP_ORIGIN);
@@ -389,6 +392,169 @@ test('P-03 S4: alur ekspor, bagikan, batal, gagal, dan tutup tidak mengirim medi
           gifDownload.suggestedFilename,
           fallbackDownload.suggestedFilename
         ]
+      },
+      null,
+      2
+    )}\n`
+  );
+});
+
+test('P-05 S5 kontrol positif: percobaan transfer media dengan marker S5 tercatat lalu diblokir', async ({
+  page,
+  context
+}) => {
+  const attempts = await installEgressAudit(context, S5_MARKER);
+  const failures: string[] = [];
+
+  page.on('requestfailed', (request) => {
+    if (request.url() === 'https://media-sink.invalid/s5-upload') {
+      failures.push(request.failure()?.errorText ?? '');
+    }
+  });
+
+  await page.goto(APP_ORIGIN);
+  expect(auditMediaTransfers(attempts, S5_MARKER).status).toBe('pass');
+
+  await page.evaluate(async ({ marker }) => {
+    try {
+      await fetch('https://media-sink.invalid/s5-upload', {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain' },
+        body: `synthetic-media=${marker}`
+      });
+    } catch {
+      // Transport dihentikan oleh harness; percobaan sudah tercatat.
+    }
+  }, { marker: S5_MARKER });
+
+  await expect.poll(() => attempts.length).toBe(1);
+  expect(attempts[0]?.url).toBe('https://media-sink.invalid/s5-upload');
+  expect(attempts[0]?.method).toBe('POST');
+  expect(attempts[0]?.body).toContain(S5_MARKER);
+  await expect.poll(() => failures.length).toBe(1);
+  expect(failures[0]).toMatch(/BLOCKED|blockedbyclient/i);
+
+  const audit = auditMediaTransfers(attempts, S5_MARKER);
+  expect(audit.status).toBe('fail');
+  expect(audit.attempts).toBe(1);
+  expect(audit.markerAttempts).toBe(1);
+});
+
+test('P-05 S5: katalog aktif dan masukan tidak mengirim media/berkas; alur booth tetap 0 transfer keluar', async ({
+  page,
+  context
+}, testInfo) => {
+  const attempts = await installEgressAudit(context, S5_MARKER);
+  const apiRequests: Array<{
+    url: string;
+    method: string;
+    body: string | null;
+    headers: Record<string, string>;
+  }> = [];
+  page.on('request', (request) => {
+    if (request.url().includes('/api/v1/')) {
+      apiRequests.push({
+        url: request.url(),
+        method: request.method(),
+        body: request.postData(),
+        headers: request.headers()
+      });
+    }
+  });
+
+  let markCatalogSeen!: () => void;
+  const catalogSeen = new Promise<void>((resolve) => {
+    markCatalogSeen = resolve;
+  });
+  await page.route('**/api/v1/catalog', async (route) => {
+    markCatalogSeen();
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: catalogFixture()
+    });
+  });
+  await page.route('**/api/v1/feedback', (route) =>
+    route.fulfill({
+      status: 201,
+      contentType: 'application/json',
+      body: JSON.stringify({ id: 'privasi-s5', status: 'received' })
+    })
+  );
+
+  await page.goto(APP_ORIGIN);
+  await catalogSeen;
+  await expect
+    .poll(() => apiRequests.filter((request) => request.url.includes('/catalog')).length)
+    .toBe(1);
+
+  const trigger = page.getByRole('button', { name: 'Kirim masukan', exact: true });
+  await trigger.click();
+  const dialog = page.getByTestId('feedback-dialog');
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator('input[type="file"]')).toHaveCount(0);
+  await dialog.getByLabel('Pesan').fill('Uji privasi S5 tanpa media');
+  await dialog.getByLabel('Kontak (opsional)').fill('@sintetis');
+  await dialog.getByLabel('Referensi media (opsional)').fill('desain klasik-kertas, PNG');
+  await dialog.locator('button[type="submit"]').click();
+  await expect(dialog.getByTestId('feedback-success')).toBeVisible();
+  await dialog.getByTestId('feedback-success-close').click();
+  await expect(dialog).toBeHidden();
+
+  await page.getByRole('button', { name: 'Unggah', exact: true }).click();
+  await upload(page, ['valid-1.png', 'valid-2.png', 'valid-3.png']);
+  await waitForStrip(page);
+  await expect(page.getByTestId('design-klasik-kertas')).toHaveAttribute(
+    'aria-pressed',
+    'true'
+  );
+  await page.waitForTimeout(300);
+
+  expect(attempts).toEqual([]);
+  expect(auditMediaTransfers(attempts, S5_MARKER).status).toBe('pass');
+
+  const catalogRequests = apiRequests.filter((request) => request.url.includes('/catalog'));
+  const feedbackRequests = apiRequests.filter((request) => request.url.includes('/feedback'));
+  expect(catalogRequests).toHaveLength(1);
+  expect(feedbackRequests).toHaveLength(1);
+
+  const catalogRequest = catalogRequests[0];
+  expect(catalogRequest?.method).toBe('GET');
+  expect(catalogRequest?.url).toMatch(/\/api\/v1\/catalog$/);
+  expect(catalogRequest?.body).toBeNull();
+  expect(catalogRequest?.headers.authorization).toBeUndefined();
+  expect(catalogRequest?.headers.cookie).toBeUndefined();
+
+  const feedbackRequest = feedbackRequests[0];
+  expect(feedbackRequest?.method).toBe('POST');
+  expect(feedbackRequest?.url).toMatch(/\/api\/v1\/feedback$/);
+  expect(feedbackRequest?.headers['content-type']).toContain('application/json');
+  const payload = JSON.parse(feedbackRequest?.body ?? '') as Record<string, unknown>;
+  expect(Object.keys(payload).sort()).toEqual([
+    'category',
+    'contact',
+    'media_reference',
+    'message'
+  ]);
+  expect(payload).toEqual({
+    category: 'saran',
+    message: 'Uji privasi S5 tanpa media',
+    contact: '@sintetis',
+    media_reference: 'desain klasik-kertas, PNG'
+  });
+  for (const request of apiRequests) {
+    expect(request.headers['content-type'] ?? '').not.toContain('multipart/form-data');
+    expect(request.body ?? '').not.toMatch(/valid-|data:image|filename|S5_SYNTHETIC/i);
+  }
+
+  fs.writeFileSync(
+    testInfo.outputPath('p05-s5-privacy-audit.json'),
+    `${JSON.stringify(
+      {
+        marker: S5_MARKER,
+        audit: auditMediaTransfers(attempts, S5_MARKER),
+        attempts,
+        apiRequests
       },
       null,
       2
