@@ -8,6 +8,7 @@
   } from '../renderer/photo-pipeline';
   import { segmentPhoto } from '../renderer/segmenter';
   import type { PhotoCount, StripDesign, StripPhoto } from '../renderer/strip-spec';
+  import type { StripPreviewState } from '../renderer/strip-source';
   import { copy } from '../copy/id';
 
   interface Props {
@@ -19,10 +20,20 @@
     paper: PaperSpec | null;
     filter: FilterSpec;
     backdrop: BackdropSpec | null;
+    onstate?: (state: StripPreviewState) => void;
   }
 
-  let { design, photoCount, photos, marker, label, paper, filter, backdrop }: Props =
-    $props();
+  let {
+    design,
+    photoCount,
+    photos,
+    marker,
+    label,
+    paper,
+    filter,
+    backdrop,
+    onstate
+  }: Props = $props();
 
   let canvasEl: HTMLCanvasElement | undefined = $state();
   let processed = $state<Readonly<Record<string, HTMLCanvasElement>>>({});
@@ -171,6 +182,29 @@
     return () => {
       cancelled = true;
     };
+  });
+
+  $effect(() => {
+    if (!onstate) {
+      return;
+    }
+    if (!ready || photos.length === 0) {
+      onstate({ ready, source: null });
+      return;
+    }
+    onstate({
+      ready: true,
+      source: {
+        design,
+        photoCount,
+        photos: photos.map((photo) => ({
+          ...photo,
+          transform: { ...photo.transform }
+        })),
+        images: processed,
+        paperColor: paper?.color
+      }
+    });
   });
 
   $effect(() => {

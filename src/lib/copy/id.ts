@@ -147,5 +147,70 @@ export const copy = {
     count: (name: string) => `${name}: melebihi batas 4 foto per sesi.`,
     decode: (name: string) => `${name}: berkas tidak dapat dibaca sebagai gambar.`
   },
-  uploadFailure: 'Beberapa berkas tidak dapat dipakai. Frame yang berhasil tetap disimpan.'
+  uploadFailure: 'Beberapa berkas tidak dapat dipakai. Frame yang berhasil tetap disimpan.',
+
+  resultOpen: 'Lihat hasil',
+  resultTitle: 'Strip kamu sudah jadi.',
+  resultSubtitle: (designName: string, count: number) =>
+    `${designName} · ${count} foto`,
+  resultTabsLabel: 'Format hasil',
+  resultTabPhoto: 'Foto',
+  resultTabGif: 'GIF',
+  resultTabVideo: 'Video',
+  resultClose: 'Tutup dialog hasil',
+  resultPhotoAlt: (designName: string, count: number) =>
+    `Hasil strip ${designName} dengan ${count} foto`,
+  resultGifAlt: (designName: string, count: number) =>
+    `GIF animasi strip ${designName} dengan ${count} foto`,
+  resultVideoAlt: (designName: string, count: number) =>
+    `Video strip ${designName} dengan ${count} foto`,
+  resultGifPlay: 'Putar',
+  resultGifPause: 'Jeda',
+  resultGifPaused: 'GIF dijeda.',
+  resultGifPlaying: 'GIF diputar.',
+  resultPreparing: {
+    photo: 'Menyiapkan PNG…',
+    gif: 'Menyiapkan GIF…',
+    video: 'Menyiapkan video…'
+  },
+  resultProgress: (label: string, percent: number) =>
+    `Menyiapkan ${label}… ${percent}%`,
+  resultProgressLabel: (label: string) => `Progres pembuatan ${label}`,
+  resultCancel: 'Batal',
+  resultCancelled: (label: string) => `Pembuatan ${label} dibatalkan.`,
+  resultFailed: (label: string) =>
+    `${label} gagal dibuat. Coba lagi, atau unduh PNG.`,
+  resultPngFailed: 'PNG gagal dibuat. Coba lagi.',
+  resultRetry: 'Coba lagi',
+  resultDownload: {
+    photo: 'Unduh PNG',
+    gif: 'Unduh GIF',
+    video: 'Unduh video'
+  },
+  resultDownloadPng: 'Unduh PNG',
+  resultShare: 'Bagikan',
+  resultShareTitle: 'Strip Maybooth',
+  resultShareFailed:
+    'Berbagi tidak tersedia saat ini. Gunakan tombol unduh atau panduan menyimpan.',
+  resultShareUnsupported:
+    'Berbagi langsung tidak didukung di peramban ini. Gunakan tombol unduh.',
+  resultDownloadFailed:
+    'Unduhan tidak dapat dijalankan di peramban ini. Ikuti panduan menyimpan di bawah.',
+  resultReady: 'Siap diunduh atau dibagikan.',
+  resultWaitOther: 'Selesaikan atau batalkan proses lain terlebih dahulu.',
+  resultGuideToggle: 'Tidak bisa menyimpan?',
+  resultGuideTitle: 'Cara menyimpan hasil',
+  resultGuideInApp:
+    'Unduhan mungkin tidak berjalan di peramban dalam aplikasi. Buka halaman ini di Safari atau Chrome, lalu unduh dari sana.',
+  resultGuideTouch: 'Tekan lama gambar hasil, lalu pilih Simpan ke Galeri.',
+  resultGuideDesktop:
+    'Gunakan menu unduh peramban, atau klik kanan gambar lalu pilih Simpan gambar sebagai.',
+  resultGuideAlways:
+    'Jika tombol unduh tidak berfungsi, tekan lama gambar hasil, atau buka halaman ini di Safari/Chrome.',
+  resultStart: {
+    photo: 'Buat PNG',
+    gif: 'Buat GIF',
+    video: 'Buat video'
+  },
+  resultIdle: 'Pilih tombol di bawah untuk membuat berkas.'
 } as const;
