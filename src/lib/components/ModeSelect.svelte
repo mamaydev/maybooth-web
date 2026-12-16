@@ -3,7 +3,7 @@
   import ModeCard from './ModeCard.svelte';
 
   interface Props {
-    onselect: (mode: 'camera' | 'upload') => void;
+    onselect: (mode: 'camera' | 'upload' | 'room') => void;
     onfeedback: () => void;
   }
 
@@ -31,8 +31,7 @@
     <ModeCard
       title={copy.modeRoomTitle}
       description={copy.modeRoomDescription}
-      status={copy.modeComingSoon}
-      disabled
+      onselect={() => onselect('room')}
     />
     <ModeCard
       title={copy.modeFlipbookTitle}
@@ -45,6 +44,7 @@
   <aside class="privacy-note" aria-labelledby="privacy-heading">
     <h2 id="privacy-heading">Privasi</h2>
     <p>{copy.modePrivacyNote}</p>
+    <p>{copy.modePrivacyRoomNote}</p>
   </aside>
 
   <footer class="footer">

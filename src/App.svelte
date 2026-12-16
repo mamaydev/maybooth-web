@@ -7,13 +7,63 @@
   import Booth from './lib/components/Booth.svelte';
   import FeedbackDialog from './lib/components/FeedbackDialog.svelte';
   import ModeSelect from './lib/components/ModeSelect.svelte';
+  import RoomEntry from './lib/components/RoomEntry.svelte';
+  import RoomScreen from './lib/components/RoomScreen.svelte';
   import { copy } from './lib/copy/id';
 
-  type Screen = 'select' | 'camera' | 'upload';
+  type Route =
+    | { kind: 'select' }
+    | { kind: 'booth'; mode: 'camera' | 'upload' }
+    | { kind: 'room-entry' }
+    | { kind: 'room'; roomId: string; code: string };
 
-  let screen = $state<Screen>('select');
+  function codeFromHash(hash: string): string {
+    const match = /(?:^#|&)kode=([^&]+)/.exec(hash);
+    if (!match?.[1]) {
+      return '';
+    }
+    try {
+      return decodeURIComponent(match[1]);
+    } catch {
+      return match[1];
+    }
+  }
+
+  function routeFromLocation(): Route {
+    if (typeof location === 'undefined') {
+      return { kind: 'select' };
+    }
+    const path = location.pathname.replace(/\/+$/, '') || '/';
+    if (path === '/room') {
+      return { kind: 'room-entry' };
+    }
+    const match = /^\/room\/([^/]+)$/.exec(path);
+    if (match?.[1]) {
+      let roomId: string;
+      try {
+        roomId = decodeURIComponent(match[1]);
+      } catch {
+        roomId = match[1];
+      }
+      return {
+        kind: 'room',
+        roomId,
+        code: codeFromHash(location.hash)
+      };
+    }
+    return { kind: 'select' };
+  }
+
+  let route = $state<Route>(routeFromLocation());
   let catalog = $state.raw<Catalog>(builtinCatalog);
   let feedbackOpen = $state(false);
+
+  const pageTitle = $derived.by(() => {
+    if (route.kind === 'room' || route.kind === 'room-entry') {
+      return `${copy.appName} — ${copy.modeRoomTitle}`;
+    }
+    return `${copy.appName} — Booth`;
+  });
 
   onMount(() => {
     let active = true;
@@ -22,23 +72,60 @@
         catalog = loaded;
       }
     });
+    const handlePopState = (): void => {
+      route = routeFromLocation();
+    };
+    window.addEventListener('popstate', handlePopState);
     return () => {
       active = false;
+      window.removeEventListener('popstate', handlePopState);
     };
   });
+
+  function handleModeSelect(mode: 'camera' | 'upload' | 'room'): void {
+    if (mode === 'room') {
+      window.history.pushState(null, '', '/room');
+      route = { kind: 'room-entry' };
+      return;
+    }
+    route = { kind: 'booth', mode };
+  }
+
+  function goHome(): void {
+    if (typeof location !== 'undefined' && location.pathname !== '/') {
+      window.history.pushState(null, '', '/');
+    }
+    route = { kind: 'select' };
+  }
+
+  function enterRoom(roomId: string): void {
+    window.history.pushState(null, '', `/room/${encodeURIComponent(roomId)}`);
+    route = { kind: 'room', roomId, code: '' };
+  }
 </script>
 
 <svelte:head>
-  <title>{copy.appName} — Booth</title>
+  <title>{pageTitle}</title>
 </svelte:head>
 
-{#if screen === 'select'}
+{#if route.kind === 'select'}
   <ModeSelect
-    onselect={(mode) => (screen = mode)}
+    onselect={handleModeSelect}
     onfeedback={() => (feedbackOpen = true)}
   />
+{:else if route.kind === 'booth'}
+  <Booth initialInput={route.mode} {catalog} onback={goHome} />
+{:else if route.kind === 'room-entry'}
+  <RoomEntry mode="create" onenter={enterRoom} onback={goHome} />
 {:else}
-  <Booth initialInput={screen} {catalog} onback={() => (screen = 'select')} />
+  {#key route.roomId}
+    <RoomScreen
+      roomId={route.roomId}
+      initialCode={route.code}
+      {catalog}
+      onleave={goHome}
+    />
+  {/key}
 {/if}
 
 <FeedbackDialog open={feedbackOpen} onclose={() => (feedbackOpen = false)} />
