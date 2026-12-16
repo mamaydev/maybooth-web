@@ -96,6 +96,40 @@ test('CP-09 inventaris 4 warna kertas pada 3 foto', async ({ page }, testInfo) =
   }
 });
 
+test('CP-09 matriks 8 filter pada 3 foto', async ({ page }, testInfo) => {
+  await openUploadBooth(page);
+  await uploadPhotos(page, THREE_PHOTOS);
+  const canvas = await waitForStrip(page);
+  await selectDesign(page, 'polaroid-mini');
+
+  const records: Array<{
+    id: string;
+    filterMs: number;
+    signature: { hash: number; red: number; green: number; blue: number };
+  }> = [];
+
+  for (const filter of filterSpecs) {
+    if (filter.id !== 'asli') {
+      await selectFilter(page, filter.id);
+    }
+    const filterMs = Number(await canvas.getAttribute('data-filter-ms'));
+    const signature = await canvasSignature(canvas);
+    records.push({ id: filter.id, filterMs, signature });
+    await page
+      .getByTestId('strip-studio')
+      .screenshot({ path: testInfo.outputPath(`cp-09-filter-${filter.id}-3.png`) });
+  }
+
+  expect(new Set(records.map((record) => record.signature.hash)).size).toBe(
+    filterSpecs.length
+  );
+
+  fs.writeFileSync(
+    testInfo.outputPath('cp-09-filters-3.json'),
+    `${JSON.stringify(records, null, 2)}\n`
+  );
+});
+
 test('CP-09 matriks 8 filter pada 4 foto', async ({ page }, testInfo) => {
   await openUploadBooth(page);
   await uploadPhotos(page, FOUR_PHOTOS);
