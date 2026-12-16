@@ -8,18 +8,21 @@ export const copy = {
   modeSelectEyebrow: 'Mulai tanpa akun',
   modeSelectTitle: 'Pilih mode',
   modeSelectIntro:
-    'Mulai dari kamera atau unggah foto. Room dan Flipbook menyusul di sprint berikutnya.',
+    'Mulai dari kamera, unggah foto, atau room bersama teman. Flipbook menyusul di sprint berikutnya.',
   modeCameraTitle: 'Kamera',
   modeCameraDescription: 'Ambil 3–4 foto berurutan dengan hitung mundur.',
   modeUploadTitle: 'Unggah',
   modeUploadDescription: 'Pilih 1–4 foto dari perangkatmu.',
   modeRoomTitle: 'Room',
-  modeRoomDescription: 'Foto bersama teman dari tempat berbeda.',
+  modeRoomDescription:
+    'Buat room 2–4 orang, ambil satu foto masing-masing, lalu unduh strip bersama.',
   modeFlipbookTitle: 'Flipbook',
   modeFlipbookDescription: 'Rekam video pendek dan jadikan flipbook.',
   modeComingSoon: 'Segera hadir',
   modePrivacyNote:
     'Mode kamera dan unggah memproses foto di perangkatmu. Tidak ada foto yang dikirim ke server.',
+  modePrivacyRoomNote:
+    'Room mengirim satu foto tiap peserta ke server Maybooth hanya untuk menyusun strip bersama, lalu menghapusnya otomatis.',
   modeCardAction: (title: string) => `Buka mode ${title}`,
 
   boothBack: 'Kembali ke pilihan mode',
@@ -259,5 +262,200 @@ export const copy = {
     'Masukan belum dapat disimpan saat ini. Coba lagi beberapa saat lagi.',
   feedbackTooLarge:
     'Masukan terlalu besar. Persingkat isian lalu coba lagi.',
-  feedbackGenericError: 'Masukan belum terkirim. Coba lagi.'
+  feedbackGenericError: 'Masukan belum terkirim. Coba lagi.',
+
+  roomBack: 'Kembali ke pilihan mode',
+  roomEyebrow: 'Room online',
+  roomHeading: (capacity: number) => `Room ${capacity} orang`,
+  roomJoinViaLinkHint:
+    'Punya tautan undangan? Buka tautan dari pembuat room untuk bergabung.',
+  roomJoinLinkMissing:
+    'Tautan undangan belum memuat kode. Masukkan kode 8 karakter dari pembuat room.',
+  roomCreateTitle: 'Buat room baru',
+  roomCreateIntro:
+    'Ajak 2–4 orang mengambil satu foto masing-masing, lalu susun strip bersama.',
+  roomJoinTitle: 'Gabung room',
+  roomJoinIntro:
+    'Isi nama tampilan lalu masukkan kode undangan dari pembuat room.',
+  roomCapacityLabel: 'Kapasitas peserta',
+  roomCapacityOption: (count: number) => `${count} orang`,
+  roomNameLabel: 'Nama tampilan',
+  roomNameHint: '2–24 karakter. Nama tampil di lobi room.',
+  roomCodeLabel: 'Kode undangan',
+  roomCodeHint: '8 karakter dari tautan undangan.',
+  roomCreateAction: 'Buat room',
+  roomJoinAction: 'Gabung room',
+  roomSubmitting: 'Menyiapkan…',
+  roomEntryPrivacyNote:
+    'Room adalah mode yang mengirim foto ke server Maybooth. Foto dikirim hanya untuk menyusun strip bersama dan dihapus otomatis 15 menit setelah sesi selesai atau room ditutup.',
+  roomConsentTitle: 'Sebelum masuk room',
+  roomConsentRenewTitle: 'Persetujuan diperbarui',
+  roomConsentRenewIntro:
+    'Kebijakan room diperbarui. Setujui lagi untuk melanjutkan unggah dan akses foto.',
+  roomConsentPurpose:
+    'Room memakai kamera dan mengirim satu foto dari setiap peserta ke server Maybooth hanya untuk menyusun strip bersama.',
+  roomConsentRoute: 'Foto dikirim lewat koneksi HTTPS ke server Maybooth.',
+  roomConsentRecipients:
+    'Foto dan strip sementara hanya dapat diakses peserta room ini.',
+  roomConsentRetention:
+    'Foto dihapus otomatis 15 menit setelah sesi selesai atau room ditutup.',
+  roomConsentAge:
+    'Dengan lanjut, kamu menyatakan berusia 13 tahun atau lebih.',
+  roomConsentAccept: 'Setuju dan lanjut',
+  roomConsentCancel: 'Batal',
+  roomConsentSubmitting: 'Menyimpan persetujuan…',
+  roomConsentRenewAction: 'Setujui kebijakan terbaru',
+  roomNameRequired: 'Isi nama tampilan terlebih dahulu.',
+  roomNameTooShort: 'Nama tampilan minimal 2 karakter.',
+  roomNameTooLong: 'Nama tampilan maksimal 24 karakter.',
+  roomNameInvalid: 'Nama tampilan memuat karakter yang tidak didukung.',
+  roomNameBlocked: 'Nama tampilan tidak dapat dipakai. Gunakan nama lain.',
+  roomCodeRequired: 'Isi kode undangan terlebih dahulu.',
+  roomConsentInvalid: 'Persetujuan belum berlaku. Setujui kebijakan terbaru.',
+  roomValidationSummary: 'Periksa kembali isian yang ditandai.',
+  roomErrorCode: (code: string) => `Kode: ${code}`,
+  roomFull:
+    'Room sudah penuh. Jumlah peserta sudah mencapai kapasitas room.',
+  roomAlreadyStarted:
+    'Room sudah dimulai. Kamu tidak dapat bergabung sebagai peserta baru.',
+  roomExpired: 'Room sudah kedaluwarsa.',
+  roomClosed: 'Room sudah ditutup.',
+  roomInvalidJoinCode:
+    'Kode undangan salah. Periksa kembali kode dari tautan undangan.',
+  roomNotFound:
+    'Room tidak ditemukan. Mungkin tautan sudah tidak berlaku atau room sudah dibersihkan.',
+  roomInvalidCredential:
+    'Sesi room ini tidak lagi valid. Kembali ke halaman masuk room.',
+  roomForbidden: 'Hanya pembuat room yang dapat melakukan tindakan ini.',
+  roomNotEnough:
+    'Room membutuhkan minimal dua peserta sebelum dapat dimulai.',
+  roomNotAllReady:
+    'Semua peserta harus menandai siap sebelum room dimulai.',
+  roomInvalidState:
+    'Tindakan ini tidak tersedia pada keadaan room saat ini.',
+  roomCaptureClosed: 'Waktu pengambilan foto sudah habis.',
+  roomConsentRequiredError:
+    'Persetujuan kebijakan terbaru diperlukan sebelum melanjutkan.',
+  roomMediaExpired:
+    'Masa simpan foto room sudah berakhir. Foto tidak dapat diakses lagi.',
+  roomRateLimited: (seconds: number) =>
+    `Terlalu banyak permintaan. Coba lagi dalam ${seconds} detik.`,
+  roomUnavailable:
+    'Server room belum dapat dijangkau. Coba lagi beberapa saat lagi.',
+  roomNetworkError:
+    'Koneksi bermasalah. Periksa jaringan lalu coba lagi.',
+  roomGenericError: 'Terjadi kesalahan. Coba lagi.',
+  roomRetry: 'Coba lagi',
+  roomLobbyTitle: 'Lobi room',
+  roomWaitingState: 'Menunggu peserta siap',
+  roomInviteHeading: 'Kode undangan',
+  roomInviteHint:
+    'Peserta memasukkan kode ini setelah membuka tautan undangan. Token room tidak pernah ada di tautan.',
+  roomCopyCode: 'Salin kode',
+  roomCopyLink: 'Salin tautan',
+  roomCopied: 'Kode undangan disalin.',
+  roomLinkCopied: 'Tautan undangan disalin.',
+  roomCopyFailed: 'Tidak dapat menyalin otomatis. Salin teks secara manual.',
+  roomParticipantsHeading: 'Peserta room',
+  roomParticipantCount: (count: number, capacity: number) =>
+    `${count} dari ${capacity} peserta`,
+  roomRoleHost: 'Pembuat',
+  roomRoleParticipant: 'Peserta',
+  roomYou: 'kamu',
+  roomReadyBadge: 'Siap',
+  roomNotReadyBadge: 'Belum siap',
+  roomConnectedBadge: 'Terhubung',
+  roomDisconnectedBadge: 'Terputus',
+  roomReadyAction: 'Tandai siap',
+  roomUnreadyAction: 'Batalkan siap',
+  roomStartAction: 'Mulai room',
+  roomStartHint:
+    'Semua peserta harus siap. Room dapat dimulai dengan minimal 2 peserta.',
+  roomCloseAction: 'Tutup room',
+  roomCloseConfirmTitle: 'Tutup room?',
+  roomCloseConfirmBody:
+    'Room akan ditutup untuk semua peserta dan foto dihapus otomatis. Tindakan ini tidak dapat dibatalkan.',
+  roomCloseConfirmCancel: 'Batal',
+  roomCloseConfirmAccept: 'Ya, tutup room',
+  roomSettingsHostNote:
+    'Pengaturan berlaku untuk semua peserta dan hanya dapat diubah pembuat sebelum room dimulai.',
+  roomSettingsReadonly: 'Pengaturan room',
+  roomSettingsCountdown: 'Hitung mundur',
+  roomSettingsCountdownOption: (seconds: number) => `${seconds} detik`,
+  roomSettingsDesignHint: 'Hanya desain yang mendukung jumlah slot sesuai kapasitas room.',
+  roomSettingsPaperHint: 'Warna kertas tidak mengubah foto atau filter.',
+  roomSettingsFilterHint: 'Filter diterapkan saat strip disusun dari foto room.',
+  roomSettingsBackdropHint: 'Latar opsional diterapkan saat strip disusun di klien.',
+  roomSettingsBackdropOff: 'Tanpa latar',
+  roomSettingsSaving: 'Menyimpan pengaturan…',
+  roomSettingsSaved: 'Pengaturan room diperbarui.',
+  roomCameraHeading: 'Pratinjau kamera',
+  roomCameraExplain:
+    'Aktifkan kamera untuk mengambil satu foto saat room dimulai. Foto dikirim ke server room setelah hitung mundur selesai.',
+  roomCameraActivate: 'Aktifkan kamera',
+  roomCameraRequesting: 'Meminta izin kamera…',
+  roomCameraVideoLabel: 'Pratinjau kamera room',
+  roomCameraReady: 'Kamera siap.',
+  roomCameraDenied:
+    'Kamera belum diizinkan. Buka izin lewat ikon di bilah alamat, lalu coba lagi.',
+  roomCameraUnavailable:
+    'Kamera tidak tersedia di perangkat atau peramban ini.',
+  roomCameraRetry: 'Coba lagi',
+  roomCameraNotReady:
+    'Kamera belum siap saat hitung mundur selesai. Aktifkan kamera lalu ambil foto sebelum waktu habis.',
+  roomCapturingTitle: 'Ambil foto',
+  roomCapturingIntro: 'Satu foto per peserta, diambil bersamaan setelah hitung mundur.',
+  roomCaptureWindowLeft: (seconds: number) => `Sisa waktu ${seconds} detik`,
+  roomCaptureWindowClosed: 'Jendela pengambilan foto sudah berakhir.',
+  roomCapturingBusy: 'Mengambil foto…',
+  roomUploading: 'Mengirim foto…',
+  roomUploaded: 'Foto terkirim. Menunggu peserta lain…',
+  roomCaptureFailed: 'Foto gagal diambil. Coba lagi sebelum waktu habis.',
+  roomUploadFailed:
+    'Foto belum terkirim. Periksa koneksi lalu coba lagi.',
+  roomUploadRetry: 'Kirim ulang',
+  roomCaptureNow: 'Ambil foto',
+  roomRetake: 'Ambil ulang foto',
+  roomFrameProgress: (received: number, total: number) =>
+    `${received} dari ${total} foto terkumpul.`,
+  roomMemberUploaded: 'Sudah mengirim',
+  roomMemberWaiting: 'Menunggu foto',
+  roomReconnecting: 'Koneksi terputus. Menyambung ulang…',
+  roomConnecting: 'Menghubungkan ke room…',
+  roomOnline: 'Terhubung ke room.',
+  roomResultTitle: 'Strip room siap',
+  roomResultIntro:
+    'Susunan strip memakai desain dan pengaturan room. Unduhan berupa PNG HD 900 × 2700.',
+  roomResultLoading: 'Menyiapkan strip…',
+  roomResultComposing: (done: number, total: number) =>
+    `Menyusun foto ${done} dari ${total}…`,
+  roomResultDownloadPhase: 'Mengunduh foto room…',
+  roomResultEncoding: 'Mengodekan PNG HD…',
+  roomResultFailed: 'Strip gagal disusun. Coba lagi.',
+  roomResultRetry: 'Susun ulang',
+  roomResultPreviewAlt: (designName: string, count: number) =>
+    `Pratinjau strip room ${designName} dengan ${count} foto`,
+  roomResultMeta: (designName: string, count: number) =>
+    `${designName} · ${count} foto · PNG 900 × 2700`,
+  roomDownloadHd: 'Unduh HD PNG',
+  roomDownloadFailed:
+    'Unduhan tidak dapat dijalankan di peramban ini. Coba buka di Safari atau Chrome.',
+  roomRetentionNote:
+    'Foto room dan pratinjau dihapus otomatis 15 menit setelah semua foto terkumpul atau saat room ditutup.',
+  roomTerminalTitle: 'Room berakhir',
+  roomTerminalHostClosed: 'Room ditutup oleh pembuat.',
+  roomTerminalCaptureIncomplete:
+    'Waktu pengambilan habis sebelum semua foto terkumpul.',
+  roomTerminalRetention:
+    'Masa simpan foto room sudah berakhir. Foto telah kedaluwarsa dan tidak dapat diakses lagi.',
+  roomTerminalWaitingExpired:
+    'Room kedaluwarsa karena tidak dimulai tepat waktu.',
+  roomTerminalExpired: 'Room sudah kedaluwarsa.',
+  roomTerminalClosed: 'Room sudah ditutup.',
+  roomTerminalBack: 'Kembali ke pilihan mode',
+  roomFatalTitle: 'Room tidak dapat dibuka',
+  roomCloseDialogLabel: 'Tutup dialog',
+  roomLeaveTitle: 'Kembali ke pilihan mode?',
+  roomLeaveBody:
+    'Sesi room tetap tersimpan di tab ini, tetapi kamu keluar dari layar room. Pembuat yang menutup room akan mengakhiri sesi untuk semua peserta.'
 } as const;
