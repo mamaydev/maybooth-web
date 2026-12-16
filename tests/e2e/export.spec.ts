@@ -245,6 +245,62 @@ for (const count of [4, 3] as const) {
   });
 }
 
+test('AC-20 benchmark PNG (P-04: 5 warm-up + 10 sampel, median/p95/min/maks)', async ({
+  page
+}, testInfo) => {
+  test.setTimeout(120_000);
+  await uploadCount(page, 4);
+  await selectDesign(page, 'klasik-kertas');
+
+  const runs: Array<{ encodeMs: number; bytes: number; mime: string }> = [];
+  for (let index = 0; index < 15; index += 1) {
+    await openResultDialog(page);
+    const ready = await waitForPhotoReady(page);
+    const encodeMs = Number(await ready.getAttribute('data-encode-ms'));
+    const bytes = Number(await ready.getAttribute('data-bytes'));
+    const mime = (await ready.getAttribute('data-mime')) ?? '';
+    expect(encodeMs).toBeGreaterThan(0);
+    expect(bytes).toBeGreaterThan(1000);
+    expect(mime).toBe('image/png');
+    runs.push({ encodeMs, bytes, mime });
+    await closeResultDialog(page);
+  }
+
+  const warmup = runs.slice(0, 5).map((run) => run.encodeMs);
+  const samples = runs.slice(5).map((run) => run.encodeMs);
+  const sorted = [...samples].sort((left, right) => left - right);
+  const median =
+    sorted.length % 2 === 0
+      ? ((sorted[sorted.length / 2 - 1] ?? 0) + (sorted[sorted.length / 2] ?? 0)) / 2
+      : (sorted[Math.floor(sorted.length / 2)] ?? 0);
+  const p95 =
+    sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.95))] ?? 0;
+  const min = sorted[0] ?? 0;
+  const max = sorted[sorted.length - 1] ?? 0;
+
+  const report = {
+    profile: 'P-04',
+    note: 'encodeMs mengukur renderStrip 900x2700 + canvas.toBlob sampai Blob siap',
+    warmup,
+    samples,
+    min,
+    median,
+    p95,
+    max,
+    thresholdMedianMs: null,
+    raw: runs
+  };
+  fs.writeFileSync(
+    testInfo.outputPath('ac-20-png-benchmark.json'),
+    `${JSON.stringify(report, null, 2)}\n`
+  );
+
+  expect(warmup).toHaveLength(5);
+  expect(samples).toHaveLength(10);
+  expect(median).toBeGreaterThan(0);
+  expect(p95).toBeGreaterThanOrEqual(median);
+});
+
 test('AC-22 video 4 foto: unduh, MIME, dimensi, durasi 5 dtk +/- 0,25, selesai <= 10 dtk, progres', async ({
   page
 }, testInfo) => {
