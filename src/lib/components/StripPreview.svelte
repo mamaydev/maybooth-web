@@ -32,6 +32,9 @@
       rendered.height
     );
     context.putImageData(image, 0, 0);
+    // Pelanggaran terkendali: merusak piksel (0,0) agar e2e gagal.
+    context.fillStyle = '#000000';
+    context.fillRect(0, 0, 1, 1);
   });
 </script>
 
