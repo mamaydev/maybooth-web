@@ -4,10 +4,10 @@ import extraDesign from '../../../tests/fixtures/design-extra.json';
 import { validateDesign } from '../renderer/strip-spec';
 import { findDesign, stripDesigns } from './index';
 
-describe('katalog desain S2', () => {
-  it('memuat 8 desain unik', () => {
-    expect(stripDesigns).toHaveLength(8);
-    expect(new Set(stripDesigns.map((design) => design.id)).size).toBe(8);
+describe('katalog desain S3', () => {
+  it('memuat 12 desain unik', () => {
+    expect(stripDesigns).toHaveLength(12);
+    expect(new Set(stripDesigns.map((design) => design.id)).size).toBe(12);
   });
 
   it('menyediakan varian 3 dan 4 dengan jumlah slot yang tepat', () => {
@@ -17,14 +17,22 @@ describe('katalog desain S2', () => {
     }
   });
 
-  it('menandai dua desain sebagai baru', () => {
+  it('menandai enam desain sebagai baru', () => {
     const newDesigns = stripDesigns.filter((design) => design.isNew);
 
-    expect(newDesigns.map((design) => design.id)).toEqual(['studio-hijau', 'sudut-krem']);
+    expect(newDesigns.map((design) => design.id)).toEqual([
+      'studio-hijau',
+      'sudut-krem',
+      'bingkai-daun',
+      'pita-senja',
+      'kisi-biru',
+      'arsip-kota'
+    ]);
   });
 
   it('mencari desain berdasarkan id', () => {
     expect(findDesign('klasik-kertas')?.name).toBe('Klasik Kertas');
+    expect(findDesign('bingkai-daun')?.name).toBe('Bingkai Daun');
     expect(findDesign('tidak-ada')).toBeUndefined();
   });
 
@@ -35,6 +43,6 @@ describe('katalog desain S2', () => {
     expect(design.id).toBe('uji-ekstra');
     expect(design.variants['3'].slots).toHaveLength(3);
     expect(design.variants['4'].slots).toHaveLength(4);
-    expect(names.size).toBe(9);
+    expect(names.size).toBe(13);
   });
 });
