@@ -16,6 +16,14 @@ export async function uploadPhotos(page: Page, names: string[]): Promise<void> {
   await expect(page.locator('[data-filled="true"]')).toHaveCount(names.length);
 }
 
+export async function uploadBuffers(
+  page: Page,
+  files: Array<{ name: string; mimeType: string; buffer: Buffer }>
+): Promise<void> {
+  await page.getByTestId('upload-input').setInputFiles(files);
+  await expect(page.locator('[data-filled="true"]')).toHaveCount(files.length);
+}
+
 export async function waitForStrip(page: Page): Promise<Locator> {
   const canvas = page.getByTestId('strip-preview-canvas');
   await expect(canvas).toBeVisible();
@@ -41,5 +49,59 @@ export async function selectDesign(page: Page, id: string): Promise<Locator> {
   await button.click();
   await expect.poll(() => renderSequence(canvas)).toBeGreaterThan(before);
   await expect(canvas).toHaveAttribute('data-design-id', id);
+  return canvas;
+}
+
+async function waitForRender(
+  canvas: Locator,
+  before: number,
+  timeout = 60_000
+): Promise<void> {
+  await expect
+    .poll(() => renderSequence(canvas), { timeout })
+    .toBeGreaterThan(before);
+  await expect(canvas).toHaveAttribute('data-images-ready', 'true');
+}
+
+export async function selectPaper(
+  page: Page,
+  id: string | null
+): Promise<Locator> {
+  const canvas = page.getByTestId('strip-preview-canvas');
+  const button = page.getByTestId(id === null ? 'paper-default' : `paper-${id}`);
+  if ((await button.getAttribute('aria-pressed')) === 'true') {
+    return canvas;
+  }
+  const before = await renderSequence(canvas);
+  await button.click();
+  await waitForRender(canvas, before);
+  return canvas;
+}
+
+export async function selectFilter(page: Page, id: string): Promise<Locator> {
+  const canvas = page.getByTestId('strip-preview-canvas');
+  const button = page.getByTestId(`filter-${id}`);
+  if ((await button.getAttribute('aria-pressed')) === 'true') {
+    return canvas;
+  }
+  const before = await renderSequence(canvas);
+  await button.click();
+  await waitForRender(canvas, before);
+  return canvas;
+}
+
+export async function selectBackdrop(
+  page: Page,
+  id: string | null
+): Promise<Locator> {
+  const canvas = page.getByTestId('strip-preview-canvas');
+  const button = page.getByTestId(id === null ? 'backdrop-off' : `backdrop-${id}`);
+  if ((await button.getAttribute('aria-pressed')) === 'true') {
+    return canvas;
+  }
+  const before = await renderSequence(canvas);
+  await button.click();
+  await waitForRender(canvas, before);
+  await expect(canvas).toHaveAttribute('data-backdrop-id', id ?? 'off');
   return canvas;
 }

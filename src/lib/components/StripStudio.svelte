@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { BackdropSpec, FilterSpec, PaperSpec } from '../renderer/looks';
   import type { StripDesign, StripPhoto } from '../renderer/strip-spec';
   import { copy } from '../copy/id';
   import DesignThumbnail from './DesignThumbnail.svelte';
@@ -8,13 +9,49 @@
     designs: readonly StripDesign[];
     selectedId: string;
     photos: readonly StripPhoto[];
+    papers: readonly PaperSpec[];
+    filters: readonly FilterSpec[];
+    backdrops: readonly BackdropSpec[];
+    selectedPaperId: string | null;
+    selectedFilterId: string;
+    selectedBackdropId: string | null;
     onselect: (id: string) => void;
+    onselectpaper: (id: string | null) => void;
+    onselectfilter: (id: string) => void;
+    onselectbackdrop: (id: string | null) => void;
   }
 
-  let { designs, selectedId, photos, onselect }: Props = $props();
+  let {
+    designs,
+    selectedId,
+    photos,
+    papers,
+    filters,
+    backdrops,
+    selectedPaperId,
+    selectedFilterId,
+    selectedBackdropId,
+    onselect,
+    onselectpaper,
+    onselectfilter,
+    onselectbackdrop
+  }: Props = $props();
 
-  const marker = 'S2_SYNTHETIC_MEDIA_MARKER_2f9c';
+  const marker = 'S3_SYNTHETIC_MEDIA_MARKER_4c1e';
   const selected = $derived(designs.find((design) => design.id === selectedId) ?? designs[0]);
+  const selectedPaper = $derived(
+    selectedPaperId === null
+      ? null
+      : (papers.find((paper) => paper.id === selectedPaperId) ?? null)
+  );
+  const selectedFilter = $derived(
+    filters.find((filter) => filter.id === selectedFilterId) ?? filters[0]
+  );
+  const selectedBackdrop = $derived(
+    selectedBackdropId === null
+      ? null
+      : (backdrops.find((backdrop) => backdrop.id === selectedBackdropId) ?? null)
+  );
   const ready = $derived(photos.length >= 3);
   const photoCount = $derived(photos.length === 4 ? 4 : 3);
   const previewLabel = $derived(
@@ -22,6 +59,20 @@
       ? copy.stripPreviewLabel(selected.name, photoCount)
       : copy.stripHeading
   );
+
+  function backdropStyle(backdrop: BackdropSpec): string {
+    const [first, second] = backdrop.colors;
+    if (backdrop.kind === 'gradient') {
+      return `background: linear-gradient(${backdrop.angle ?? 90}deg, ${first}, ${second});`;
+    }
+    if (backdrop.pattern === 'wood') {
+      return `background-color: ${first}; background-image: repeating-linear-gradient(0deg, ${second} 0 2px, transparent 2px 9px);`;
+    }
+    if (backdrop.pattern === 'linen') {
+      return `background-color: ${first}; background-image: repeating-linear-gradient(0deg, ${second} 0 1px, transparent 1px 7px), repeating-linear-gradient(90deg, ${second} 0 1px, transparent 1px 7px);`;
+    }
+    return `background-color: ${first}; background-image: repeating-linear-gradient(0deg, transparent 0 10px, ${second} 10px 12px), repeating-linear-gradient(90deg, transparent 0 22px, ${second} 22px 24px);`;
+  }
 </script>
 
 <section class="studio" aria-labelledby="strip-heading" data-testid="strip-studio">
@@ -37,13 +88,16 @@
 
   <div class="studio-body">
     <div class="preview-col">
-      {#if selected && ready}
+      {#if selected && selectedFilter && ready}
         <StripPreview
           design={selected}
           {photoCount}
           {photos}
           {marker}
           label={previewLabel}
+          paper={selectedPaper}
+          filter={selectedFilter}
+          backdrop={selectedBackdrop}
         />
       {:else}
         <div class="empty">
@@ -53,27 +107,109 @@
       {/if}
     </div>
 
-    <fieldset class="picker" data-testid="design-picker">
-      <legend>{copy.stripDesignLegend}</legend>
-      <p class="hint">{copy.stripDesignHint}</p>
-      <div class="designs">
-        {#each designs as design (design.id)}
+    <div class="controls">
+      <fieldset class="picker" data-testid="design-picker">
+        <legend>{copy.stripDesignLegend}</legend>
+        <p class="hint">{copy.stripDesignHint}</p>
+        <div class="designs">
+          {#each designs as design (design.id)}
+            <button
+              type="button"
+              class="design"
+              aria-pressed={selectedId === design.id}
+              data-testid={`design-${design.id}`}
+              onclick={() => onselect(design.id)}
+            >
+              <DesignThumbnail {design} />
+              <span class="name">{design.name}</span>
+              {#if design.isNew}
+                <span class="badge">{copy.stripDesignNew}</span>
+              {/if}
+            </button>
+          {/each}
+        </div>
+      </fieldset>
+
+      <fieldset class="picker" data-testid="paper-picker">
+        <legend>{copy.stripPaperLegend}</legend>
+        <p class="hint">{copy.stripPaperHint}</p>
+        <div class="swatches">
           <button
             type="button"
-            class="design"
-            aria-pressed={selectedId === design.id}
-            data-testid={`design-${design.id}`}
-            onclick={() => onselect(design.id)}
+            class="swatch"
+            aria-pressed={selectedPaperId === null}
+            aria-label={copy.stripPaperDefault}
+            title={copy.stripPaperDefault}
+            data-testid="paper-default"
+            onclick={() => onselectpaper(null)}
           >
-            <DesignThumbnail {design} />
-            <span class="name">{design.name}</span>
-            {#if design.isNew}
-              <span class="badge">{copy.stripDesignNew}</span>
-            {/if}
+            <span class="swatch-color swatch-default"></span>
+            <span class="name">{copy.stripPaperDefault}</span>
           </button>
-        {/each}
-      </div>
-    </fieldset>
+          {#each papers as paper (paper.id)}
+            <button
+              type="button"
+              class="swatch"
+              aria-pressed={selectedPaperId === paper.id}
+              aria-label={paper.name}
+              title={paper.name}
+              data-testid={`paper-${paper.id}`}
+              onclick={() => onselectpaper(paper.id)}
+            >
+              <span class="swatch-color" style={`background: ${paper.color};`}></span>
+              <span class="name">{paper.name}</span>
+            </button>
+          {/each}
+        </div>
+      </fieldset>
+
+      <fieldset class="picker" data-testid="filter-picker">
+        <legend>{copy.stripFilterLegend}</legend>
+        <p class="hint">{copy.stripFilterHint}</p>
+        <div class="filters">
+          {#each filters as filter (filter.id)}
+            <button
+              type="button"
+              class="filter"
+              aria-pressed={selectedFilterId === filter.id}
+              data-testid={`filter-${filter.id}`}
+              onclick={() => onselectfilter(filter.id)}
+            >
+              {filter.name}
+            </button>
+          {/each}
+        </div>
+      </fieldset>
+
+      <fieldset class="picker" data-testid="backdrop-picker">
+        <legend>{copy.stripBackdropLegend}</legend>
+        <p class="hint">{copy.stripBackdropHint}</p>
+        <div class="backdrops">
+          <button
+            type="button"
+            class="backdrop"
+            aria-pressed={selectedBackdropId === null}
+            data-testid="backdrop-off"
+            onclick={() => onselectbackdrop(null)}
+          >
+            <span class="backdrop-preview backdrop-off"></span>
+            <span class="name">{copy.stripBackdropOff}</span>
+          </button>
+          {#each backdrops as backdrop (backdrop.id)}
+            <button
+              type="button"
+              class="backdrop"
+              aria-pressed={selectedBackdropId === backdrop.id}
+              data-testid={`backdrop-${backdrop.id}`}
+              onclick={() => onselectbackdrop(backdrop.id)}
+            >
+              <span class="backdrop-preview" style={backdropStyle(backdrop)}></span>
+              <span class="name">{backdrop.name}</span>
+            </button>
+          {/each}
+        </div>
+      </fieldset>
+    </div>
   </div>
 </section>
 
@@ -149,6 +285,12 @@
     font-size: var(--text-xs);
   }
 
+  .controls {
+    display: grid;
+    gap: var(--space-5);
+    min-width: 0;
+  }
+
   .picker {
     display: grid;
     gap: var(--space-3);
@@ -214,6 +356,105 @@
     font-size: 0.65rem;
     font-weight: 700;
     letter-spacing: 0.02em;
+  }
+
+  .swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .swatch {
+    display: grid;
+    gap: var(--space-1);
+    justify-items: center;
+    min-width: 72px;
+    min-height: 44px;
+    padding: var(--space-1);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+  }
+
+  .swatch[aria-pressed='true'] {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 2px var(--color-accent-soft);
+  }
+
+  .swatch-color {
+    display: block;
+    width: 44px;
+    height: 32px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+  }
+
+  .swatch-default {
+    background:
+      linear-gradient(135deg, transparent 46%, var(--color-line) 46% 54%, transparent 54%),
+      var(--color-surface-muted);
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .filter {
+    min-height: 44px;
+    padding: var(--space-1) var(--space-3);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    font-size: var(--text-sm);
+    cursor: pointer;
+  }
+
+  .filter[aria-pressed='true'] {
+    color: var(--color-accent-ink);
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  .backdrops {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    gap: var(--space-3);
+  }
+
+  .backdrop {
+    display: grid;
+    gap: var(--space-1);
+    min-height: 44px;
+    padding: var(--space-1);
+    text-align: left;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+  }
+
+  .backdrop[aria-pressed='true'] {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 2px var(--color-accent-soft);
+  }
+
+  .backdrop-preview {
+    display: block;
+    height: 48px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+  }
+
+  .backdrop-off {
+    background:
+      linear-gradient(45deg, transparent 46%, var(--color-line) 46% 54%, transparent 54%),
+      var(--color-surface-muted);
   }
 
   @media (min-width: 760px) {

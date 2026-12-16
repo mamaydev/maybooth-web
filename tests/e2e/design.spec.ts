@@ -12,7 +12,7 @@ import {
 const FOUR_PHOTOS = ['valid-1.png', 'valid-2.png', 'valid-3.png', 'valid-4.png'];
 const THREE_PHOTOS = FOUR_PHOTOS.slice(0, 3);
 
-test('CP-06 inventaris 8 desain untuk 4 foto', async ({ page }, testInfo) => {
+test('CP-06 inventaris 12 desain untuk 4 foto', async ({ page }, testInfo) => {
   await openUploadBooth(page);
   await uploadPhotos(page, FOUR_PHOTOS);
   const canvas = await waitForStrip(page);
@@ -39,7 +39,7 @@ test('CP-06 inventaris 8 desain untuk 4 foto', async ({ page }, testInfo) => {
   expect(critical, JSON.stringify(critical, null, 2)).toEqual([]);
 });
 
-test('CP-06 inventaris 8 desain untuk 3 foto', async ({ page }, testInfo) => {
+test('CP-06 inventaris 12 desain untuk 3 foto', async ({ page }, testInfo) => {
   await openUploadBooth(page);
   await uploadPhotos(page, THREE_PHOTOS);
   const canvas = await waitForStrip(page);

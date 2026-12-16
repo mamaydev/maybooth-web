@@ -7,6 +7,9 @@ playwright-report/
 test-results/
 blob-report/
 
+# Aset runtime MediaPipe disalin dari node_modules saat dev/build
+public/mediapipe/
+
 # Environment and secrets
 .env
 .env.*
