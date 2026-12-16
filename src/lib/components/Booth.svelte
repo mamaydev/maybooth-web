@@ -9,6 +9,7 @@
   } from '../camera/camera';
   import { captureVideoFrame } from '../camera/capture';
   import { copy } from '../copy/id';
+  import { findDesign, stripDesigns } from '../designs';
   import {
     addFrame,
     removeFrame,
@@ -32,6 +33,7 @@
   import FrameSlot from './FrameSlot.svelte';
   import ResetDialog from './ResetDialog.svelte';
   import StatusBanner from './StatusBanner.svelte';
+  import StripStudio from './StripStudio.svelte';
   import UploadPanel from './UploadPanel.svelte';
 
   interface Props {
@@ -49,6 +51,7 @@
   let mirror = $state(SESSION_DEFAULTS.mirror);
   let facing = $state<Facing>(SESSION_DEFAULTS.facing);
   let sound = $state(SESSION_DEFAULTS.sound);
+  let selectedDesignId = $state(stripDesigns[0]?.id ?? '');
 
   let cameraState = $state<CameraState>('idle');
   let cameraError = $state('');
@@ -76,6 +79,13 @@
   const cameraReady = $derived(cameraState === 'ready' && !sequenceRunning && !busy);
   const canSequence = $derived(cameraReady && remaining > 0);
   const canSnap = $derived(cameraReady && frames.length < MAX_FRAMES);
+  const stripPhotos = $derived(
+    frames.map((frame) => ({
+      url: frame.url,
+      name: frame.name,
+      transform: { zoom: frame.zoom, panX: frame.panX, panY: frame.panY }
+    }))
+  );
 
   $effect(() => {
     if (selectedIndex !== null && selectedIndex >= frames.length) {
@@ -437,6 +447,7 @@
     }
     frames = [];
     selectedIndex = null;
+    selectedDesignId = stripDesigns[0]?.id ?? '';
     targetCount = SESSION_DEFAULTS.targetCount;
     timerSeconds = SESSION_DEFAULTS.timerSeconds;
     mirror = SESSION_DEFAULTS.mirror;
@@ -459,6 +470,16 @@
 
   function handleVideo(element: HTMLVideoElement | undefined): void {
     videoEl = element;
+  }
+
+  function selectDesign(id: string): void {
+    const design = findDesign(id);
+    if (!design || design.id === selectedDesignId) {
+      return;
+    }
+    selectedDesignId = design.id;
+    notice = copy.stripDesignSelected(design.name);
+    error = '';
   }
 
   async function switchToUpload(): Promise<void> {
@@ -538,6 +559,13 @@
           {/each}
         </div>
       </section>
+
+      <StripStudio
+        designs={stripDesigns}
+        selectedId={selectedDesignId}
+        photos={stripPhotos}
+        onselect={selectDesign}
+      />
     </div>
 
     <aside class="side-col">
