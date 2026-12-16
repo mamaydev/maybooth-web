@@ -11,6 +11,14 @@
   import { copy } from '../copy/id';
   import { findDesign, stripDesigns } from '../designs';
   import {
+    backdropSpecs,
+    filterSpecs,
+    findBackdrop,
+    findFilter,
+    findPaper,
+    paperSpecs
+  } from '../renderer/looks';
+  import {
     addFrame,
     removeFrame,
     replaceFrame,
@@ -52,6 +60,9 @@
   let facing = $state<Facing>(SESSION_DEFAULTS.facing);
   let sound = $state(SESSION_DEFAULTS.sound);
   let selectedDesignId = $state(stripDesigns[0]?.id ?? '');
+  let selectedPaperId = $state<string | null>(null);
+  let selectedFilterId = $state(filterSpecs[0]?.id ?? '');
+  let selectedBackdropId = $state<string | null>(null);
 
   let cameraState = $state<CameraState>('idle');
   let cameraError = $state('');
@@ -448,6 +459,9 @@
     frames = [];
     selectedIndex = null;
     selectedDesignId = stripDesigns[0]?.id ?? '';
+    selectedPaperId = null;
+    selectedFilterId = filterSpecs[0]?.id ?? '';
+    selectedBackdropId = null;
     targetCount = SESSION_DEFAULTS.targetCount;
     timerSeconds = SESSION_DEFAULTS.timerSeconds;
     mirror = SESSION_DEFAULTS.mirror;
@@ -479,6 +493,54 @@
     }
     selectedDesignId = design.id;
     notice = copy.stripDesignSelected(design.name);
+    error = '';
+  }
+
+  function selectPaper(id: string | null): void {
+    if (id === null) {
+      if (selectedPaperId === null) {
+        return;
+      }
+      selectedPaperId = null;
+      notice = copy.stripPaperDefaultSelected;
+      error = '';
+      return;
+    }
+    const paper = findPaper(id);
+    if (!paper || paper.id === selectedPaperId) {
+      return;
+    }
+    selectedPaperId = paper.id;
+    notice = copy.stripPaperSelected(paper.name);
+    error = '';
+  }
+
+  function selectFilter(id: string): void {
+    const filter = findFilter(id);
+    if (!filter || filter.id === selectedFilterId) {
+      return;
+    }
+    selectedFilterId = filter.id;
+    notice = copy.stripFilterSelected(filter.name);
+    error = '';
+  }
+
+  function selectBackdrop(id: string | null): void {
+    if (id === null) {
+      if (selectedBackdropId === null) {
+        return;
+      }
+      selectedBackdropId = null;
+      notice = copy.stripBackdropOffSelected;
+      error = '';
+      return;
+    }
+    const backdrop = findBackdrop(id);
+    if (!backdrop || backdrop.id === selectedBackdropId) {
+      return;
+    }
+    selectedBackdropId = backdrop.id;
+    notice = copy.stripBackdropSelected(backdrop.name);
     error = '';
   }
 
@@ -564,7 +626,16 @@
         designs={stripDesigns}
         selectedId={selectedDesignId}
         photos={stripPhotos}
+        papers={paperSpecs}
+        filters={filterSpecs}
+        backdrops={backdropSpecs}
+        {selectedPaperId}
+        {selectedFilterId}
+        {selectedBackdropId}
         onselect={selectDesign}
+        onselectpaper={selectPaper}
+        onselectfilter={selectFilter}
+        onselectbackdrop={selectBackdrop}
       />
     </div>
 

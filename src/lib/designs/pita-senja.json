@@ -1,0 +1,203 @@
+{
+  "version": 2,
+  "id": "pita-senja",
+  "name": "Pita Senja",
+  "isNew": true,
+  "variants": {
+    "3": {
+      "canvas": {
+        "width": 900,
+        "height": 2700,
+        "background": "#F3E4D3"
+      },
+      "slots": [
+        {
+          "source": "frame-1",
+          "x": 70,
+          "y": 60,
+          "width": 760,
+          "height": 840,
+          "placeholder": "#C9B8A4"
+        },
+        {
+          "source": "frame-2",
+          "x": 70,
+          "y": 930,
+          "width": 760,
+          "height": 840,
+          "placeholder": "#C9B8A4"
+        },
+        {
+          "source": "frame-3",
+          "x": 70,
+          "y": 1800,
+          "width": 760,
+          "height": 840,
+          "placeholder": "#C9B8A4"
+        }
+      ],
+      "decorations": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "width": 900,
+          "height": 18,
+          "color": "#C97B5A"
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 2682,
+          "width": 900,
+          "height": 18,
+          "color": "#C97B5A"
+        },
+        {
+          "type": "rect",
+          "x": 850,
+          "y": 18,
+          "width": 50,
+          "height": 2664,
+          "color": "#E8B08E",
+          "opacity": 0.35
+        }
+      ],
+      "overlays": [
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 60,
+          "width": 760,
+          "height": 840,
+          "lineWidth": 3,
+          "color": "#A65D45"
+        },
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 930,
+          "width": 760,
+          "height": 840,
+          "lineWidth": 3,
+          "color": "#A65D45"
+        },
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 1800,
+          "width": 760,
+          "height": 840,
+          "lineWidth": 3,
+          "color": "#A65D45"
+        }
+      ]
+    },
+    "4": {
+      "canvas": {
+        "width": 900,
+        "height": 2700,
+        "background": "#F3E4D3"
+      },
+      "slots": [
+        {
+          "source": "frame-1",
+          "x": 70,
+          "y": 105,
+          "width": 760,
+          "height": 600,
+          "placeholder": "#C9B8A4"
+        },
+        {
+          "source": "frame-2",
+          "x": 70,
+          "y": 735,
+          "width": 760,
+          "height": 600,
+          "placeholder": "#C9B8A4"
+        },
+        {
+          "source": "frame-3",
+          "x": 70,
+          "y": 1365,
+          "width": 760,
+          "height": 600,
+          "placeholder": "#C9B8A4"
+        },
+        {
+          "source": "frame-4",
+          "x": 70,
+          "y": 1995,
+          "width": 760,
+          "height": 600,
+          "placeholder": "#C9B8A4"
+        }
+      ],
+      "decorations": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "width": 900,
+          "height": 18,
+          "color": "#C97B5A"
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 2682,
+          "width": 900,
+          "height": 18,
+          "color": "#C97B5A"
+        },
+        {
+          "type": "rect",
+          "x": 850,
+          "y": 18,
+          "width": 50,
+          "height": 2664,
+          "color": "#E8B08E",
+          "opacity": 0.35
+        }
+      ],
+      "overlays": [
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 105,
+          "width": 760,
+          "height": 600,
+          "lineWidth": 3,
+          "color": "#A65D45"
+        },
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 735,
+          "width": 760,
+          "height": 600,
+          "lineWidth": 3,
+          "color": "#A65D45"
+        },
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 1365,
+          "width": 760,
+          "height": 600,
+          "lineWidth": 3,
+          "color": "#A65D45"
+        },
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 1995,
+          "width": 760,
+          "height": 600,
+          "lineWidth": 3,
+          "color": "#A65D45"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "version": 2,
+  "id": "bingkai-daun",
+  "name": "Bingkai Daun",
+  "isNew": true,
+  "variants": {
+    "3": {
+      "canvas": {
+        "width": 900,
+        "height": 2700,
+        "background": "#E7EFE2"
+      },
+      "slots": [
+        {
+          "source": "frame-1",
+          "x": 60,
+          "y": 60,
+          "width": 780,
+          "height": 840,
+          "placeholder": "#C9B8A4"
+        },
+        {
+          "source": "frame-2",
+          "x": 60,
+          "y": 930,
+          "width": 780,
+          "height": 840,
+          "placeholder": "#C9B8A4"
+        },
+        {
+          "source": "frame-3",
+          "x": 60,
+          "y": 1800,
+          "width": 780,
+          "height": 840,
+          "placeholder": "#C9B8A4"
+        }
+      ],
+      "decorations": [
+        {
+          "type": "circle",
+          "cx": 100,
+          "cy": 100,
+          "r": 80,
+          "color": "#6F8F6A",
+          "opacity": 0.18
+        },
+        {
+          "type": "circle",
+          "cx": 800,
+          "cy": 120,
+          "r": 90,
+          "color": "#8FAE86",
+          "opacity": 0.16
+        },
+        {
+          "type": "circle",
+          "cx": 810,
+          "cy": 2600,
+          "r": 90,
+          "color": "#6F8F6A",
+          "opacity": 0.2
+        },
+        {
+          "type": "circle",
+          "cx": 90,
+          "cy": 2600,
+          "r": 70,
+          "color": "#8FAE86",
+          "opacity": 0.14
+        }
+      ],
+      "overlays": [
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 60,
+          "width": 780,
+          "height": 840,
+          "lineWidth": 4,
+          "color": "#4F6B4A"
+        },
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 930,
+          "width": 780,
+          "height": 840,
+          "lineWidth": 4,
+          "color": "#4F6B4A"
+        },
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 1800,
+          "width": 780,
+          "height": 840,
+          "lineWidth": 4,
+          "color": "#4F6B4A"
+        }
+      ]
+    },
+    "4": {
+      "canvas": {
+        "width": 900,
+        "height": 2700,
+        "background": "#E7EFE2"
+      },
+      "slots": [
+        {
+          "source": "frame-1",
+          "x": 60,
+          "y": 105,
+          "width": 780,
+          "height": 600,
+          "placeholder": "#C9B8A4"
+        },
+        {
+          "source": "frame-2",
+          "x": 60,
+          "y": 735,
+          "width": 780,
+          "height": 600,
+          "placeholder": "#C9B8A4"
+        },
+        {
+          "source": "frame-3",
+          "x": 60,
+          "y": 1365,
+          "width": 780,
+          "height": 600,
+          "placeholder": "#C9B8A4"
+        },
+        {
+          "source": "frame-4",
+          "x": 60,
+          "y": 1995,
+          "width": 780,
+          "height": 600,
+          "placeholder": "#C9B8A4"
+        }
+      ],
+      "decorations": [
+        {
+          "type": "circle",
+          "cx": 100,
+          "cy": 100,
+          "r": 80,
+          "color": "#6F8F6A",
+          "opacity": 0.18
+        },
+        {
+          "type": "circle",
+          "cx": 800,
+          "cy": 120,
+          "r": 90,
+          "color": "#8FAE86",
+          "opacity": 0.16
+        },
+        {
+          "type": "circle",
+          "cx": 810,
+          "cy": 2600,
+          "r": 90,
+          "color": "#6F8F6A",
+          "opacity": 0.2
+        },
+        {
+          "type": "circle",
+          "cx": 90,
+          "cy": 2600,
+          "r": 70,
+          "color": "#8FAE86",
+          "opacity": 0.14
+        }
+      ],
+      "overlays": [
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 105,
+          "width": 780,
+          "height": 600,
+          "lineWidth": 4,
+          "color": "#4F6B4A"
+        },
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 735,
+          "width": 780,
+          "height": 600,
+          "lineWidth": 4,
+          "color": "#4F6B4A"
+        },
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 1365,
+          "width": 780,
+          "height": 600,
+          "lineWidth": 4,
+          "color": "#4F6B4A"
+        },
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 1995,
+          "width": 780,
+          "height": 600,
+          "lineWidth": 4,
+          "color": "#4F6B4A"
+        }
+      ]
+    }
+  }
+}

@@ -21,6 +21,8 @@ export interface DrawStripOptions {
   photoCount: PhotoCount;
   photos: readonly StripPhoto[];
   images: PhotoImages;
+  /** Warna kertas pengganti; bila kosong, pakai background varian desain. */
+  paperColor?: string;
   /** Skala keluaran; 1 berarti kanvas kanonik 900 × 2700. */
   scale?: number;
 }
@@ -156,9 +158,10 @@ function drawVariant(
   context: CanvasRenderingContext2D,
   variant: StripVariant,
   photos: readonly StripPhoto[],
-  images: PhotoImages
+  images: PhotoImages,
+  paperColor?: string
 ): void {
-  context.fillStyle = variant.canvas.background;
+  context.fillStyle = paperColor ?? variant.canvas.background;
   context.fillRect(0, 0, variant.canvas.width, variant.canvas.height);
 
   for (const decoration of variant.decorations) {
@@ -190,7 +193,7 @@ export function drawStrip(
   canvas: HTMLCanvasElement,
   options: DrawStripOptions
 ): number {
-  const { design, photoCount, photos, images } = options;
+  const { design, photoCount, photos, images, paperColor } = options;
   const scale = options.scale ?? 1;
   const variant = resolveVariant(design, photoCount);
 
@@ -206,7 +209,7 @@ export function drawStrip(
   context.setTransform(1, 0, 0, 1, 0, 0);
   context.clearRect(0, 0, canvas.width, canvas.height);
   context.scale(scale, scale);
-  drawVariant(context, variant, photos, images);
+  drawVariant(context, variant, photos, images, paperColor);
   context.getImageData(0, 0, 1, 1);
   return performance.now() - started;
 }
