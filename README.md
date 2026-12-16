@@ -1,11 +1,13 @@
 # Maybooth Web
 
-Booth satu perangkat Sprint 1: Svelte 5, TypeScript, dan Vite. Pengguna memilih
-mode, mengambil 1–4 foto lewat kamera atau unggahan, lalu mengatur frame dengan
-zoom dan geser. Seluruh media diproses di perangkat.
+Booth satu perangkat Sprint 2: Svelte 5, TypeScript, dan Vite. Pengguna memilih
+mode, mengambil 1–4 foto lewat kamera atau unggahan, mengatur frame dengan zoom
+dan geser, memilih desain strip, lalu melihat pratinjau 900 × 2700. Seluruh media
+diproses di perangkat.
 
-Konteks workspace (bukan bagian repo ini): `docs/prd/sprint-1.md`,
-`docs/prd/architecture.md`, `docs/prd/development.md`.
+Konteks workspace (bukan bagian repo ini): `docs/prd/sprint-2.md`,
+`docs/prd/template-spec.md`, `docs/prd/architecture.md`,
+`docs/prd/development.md`.
 
 ## Toolchain
 
@@ -19,7 +21,7 @@ npm ci
 npm run dev        # http://127.0.0.1:5173, proxy /api -> 127.0.0.1:8080
 npm run check      # svelte-check
 npm run lint       # eslint
-npm run test       # vitest: sesi, unggah, kamera, renderer, audit privasi
+npm run test       # vitest: sesi, unggah, kamera, renderer, desain, privasi
 npm run build      # vite build
 npm run test:e2e   # build + Playwright chromium
 ```
@@ -28,15 +30,21 @@ npm run test:e2e   # build + Playwright chromium
 Konfigurasi Chromium memakai kamera palsu (`--use-fake-device-for-media-stream`)
 agar alur izin dan capture dapat diuji tanpa perangkat nyata.
 
-## Struktur Sprint 1
+## Struktur Sprint 2
 
 - `src/lib/components/ModeSelect.svelte` — halaman masuk dan empat kartu mode.
 - `src/lib/components/Booth.svelte` — state sesi, kamera, unggah, capture,
-  editor, reset, dan pengaturan suara.
+  editor, reset, pengaturan suara, dan desain terpilih.
 - `src/lib/components/CameraStage.svelte` — keadaan izin/kamera dan pratinjau.
 - `src/lib/components/UploadPanel.svelte` — pemilih 1–4 berkas dan dropzone.
 - `src/lib/components/FrameSlot.svelte`, `FrameEditor.svelte` — frame dan kontrol
   zoom/geser/ganti/hapus.
+- `src/lib/components/StripStudio.svelte`, `DesignThumbnail.svelte`,
+  `StripPreview.svelte` — pemilih desain, thumbnail dari spec, dan pratinjau.
+- `src/lib/renderer/strip-spec.ts` — tipe dan validasi spec v2.
+- `src/lib/renderer/draw-strip.ts` — renderer Canvas: cover-crop, transform,
+  dekorasi, overlay, dan pengukuran setelah flush piksel.
+- `src/lib/designs/` — 8 spec JSON dan katalog yang divalidasi saat dimuat.
 - `src/lib/session/frames.ts` — operasi frame murni dan batas transform.
 - `src/lib/upload/validate.ts` — validasi tipe, ukuran, dan jumlah berkas.
 - `src/lib/camera/camera.ts`, `capture.ts` — constraint kamera, klasifikasi
@@ -46,12 +54,15 @@ agar alur izin dan capture dapat diuji tanpa perangkat nyata.
 
 ## Profil uji
 
-Nilai final P-01 dan P-03 tercatat di `docs/prd/sprint-1.md` pada workspace:
+Nilai final P-01 dan P-03 tercatat di `docs/prd/sprint-1.md`, sedangkan P-02
+tercatat di `docs/prd/sprint-2.md` pada workspace:
 
 - Timer 3/5/10 detik, capture 3/4 foto, kamera depan/belakang.
 - JPEG/PNG/WebP, maksimal 20 MB per berkas, maksimal 4 foto per sesi.
 - Tidak ada `localStorage`, `sessionStorage`, atau IndexedDB untuk media.
 - Reload mengosongkan sesi; halaman menampilkan pemberitahuan.
+- Semua desain memakai kanvas 900 × 2700 untuk 3/4 foto; paritas PNG lossless
+  diuji 0 piksel berbeda dan render pratinjau median ≤100 ms.
 
 ## Harness privasi
 
@@ -72,7 +83,8 @@ berkas rusak, dan teks; tidak ada media nyata, token, atau kredensial.
 
 Workflow pull request: `.github/workflows/ci.yml`. Check wajib pada `main`:
 **`web / pr-verify`**. Isinya: `npm ci`, type check, lint, unit test, build, dan
-browser smoke + audit privasi. Branch protection aktif dengan mode strict dan
+browser smoke + audit privasi, termasuk matriks desain, paritas PNG, dan
+performa pratinjau. Branch protection aktif dengan mode strict dan
 `enforce_admins`; PR dengan check gagal tertahan.
 
 ## Verifikasi manual yang tersisa
