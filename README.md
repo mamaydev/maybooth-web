@@ -1,9 +1,10 @@
 # Maybooth Web
 
-Fondasi frontend Sprint 0: Svelte 5, TypeScript, dan Vite. Halaman demo merender
-satu strip sintetis dari spesifikasi template memakai HTML Canvas.
+Booth satu perangkat Sprint 1: Svelte 5, TypeScript, dan Vite. Pengguna memilih
+mode, mengambil 1–4 foto lewat kamera atau unggahan, lalu mengatur frame dengan
+zoom dan geser. Seluruh media diproses di perangkat.
 
-Konteks workspace (bukan bagian repo ini): `docs/prd/sprint-0.md`,
+Konteks workspace (bukan bagian repo ini): `docs/prd/sprint-1.md`,
 `docs/prd/architecture.md`, `docs/prd/development.md`.
 
 ## Toolchain
@@ -18,43 +19,64 @@ npm ci
 npm run dev        # http://127.0.0.1:5173, proxy /api -> 127.0.0.1:8080
 npm run check      # svelte-check
 npm run lint       # eslint
-npm run test       # vitest: renderer + audit privasi
+npm run test       # vitest: sesi, unggah, kamera, renderer, audit privasi
 npm run build      # vite build
 npm run test:e2e   # build + Playwright chromium
 ```
 
 `test:e2e` memerlukan browser Playwright: `npx playwright install chromium`.
+Konfigurasi Chromium memakai kamera palsu (`--use-fake-device-for-media-stream`)
+agar alur izin dan capture dapat diuji tanpa perangkat nyata.
 
-## Renderer dan fixture
+## Struktur Sprint 1
 
-- `src/lib/renderer/render-strip.ts` — renderer murni ke buffer RGBA. Geometri,
-  background, dan warna slot berasal dari data; tidak ada cabang per `id`.
-- `src/lib/fixtures/s0-strip.json` — fixture dasar 120 × 240, tiga slot.
-- `src/lib/fixtures/s0-strip-offset.json` — varian dengan `x` slot pertama 20.
-- `src/lib/fixtures/s0-sources.json` — warna tiga sumber sintetis.
-- `src/lib/components/StripPreview.svelte` — menggambar buffer ke Canvas 2D.
+- `src/lib/components/ModeSelect.svelte` — halaman masuk dan empat kartu mode.
+- `src/lib/components/Booth.svelte` — state sesi, kamera, unggah, capture,
+  editor, reset, dan pengaturan suara.
+- `src/lib/components/CameraStage.svelte` — keadaan izin/kamera dan pratinjau.
+- `src/lib/components/UploadPanel.svelte` — pemilih 1–4 berkas dan dropzone.
+- `src/lib/components/FrameSlot.svelte`, `FrameEditor.svelte` — frame dan kontrol
+  zoom/geser/ganti/hapus.
+- `src/lib/session/frames.ts` — operasi frame murni dan batas transform.
+- `src/lib/upload/validate.ts` — validasi tipe, ukuran, dan jumlah berkas.
+- `src/lib/camera/camera.ts`, `capture.ts` — constraint kamera, klasifikasi
+  galat, dan pengambilan frame ke Blob.
+- `src/lib/audio/feedback.ts` — bunyi timer dan jepretan setelah gestur pengguna.
+- `src/lib/privacy/audit.ts` — penilaian percobaan transfer media.
 
-Uji piksel berjalan di dua lapis: unit test buffer (`vitest`) dan pembacaan
-`getImageData` dari canvas hasil build (`Playwright`).
+## Profil uji
+
+Nilai final P-01 dan P-03 tercatat di `docs/prd/sprint-1.md` pada workspace:
+
+- Timer 3/5/10 detik, capture 3/4 foto, kamera depan/belakang.
+- JPEG/PNG/WebP, maksimal 20 MB per berkas, maksimal 4 foto per sesi.
+- Tidak ada `localStorage`, `sessionStorage`, atau IndexedDB untuk media.
+- Reload mengosongkan sesi; halaman menampilkan pemberitahuan.
 
 ## Harness privasi
 
 `tests/e2e/privacy.spec.ts` memasang route audit yang mencatat URL, metode, dan
-body request sebelum memblokir transport. Dua kontrol:
+body request sebelum memblokir transport. Tiga kontrol:
 
-- **Negatif** — demo dirender dengan marker fixture, tidak ada request keluar,
-  audit lulus dengan nol percobaan.
+- **Negatif unggah/editor** — unggah 4 foto, ubah transform, hapus, dan reset
+  tidak menghasilkan request keluar.
+- **Negatif kamera** — capture, pilih frame, dan reset tidak menghasilkan
+  request keluar.
 - **Positif** — request sintetis berisi marker dicatat sebelum `route.abort`,
   lalu audit gagal. Ini membuktikan harness mendeteksi percobaan transfer.
 
-Marker: `S0_SYNTHETIC_MEDIA_MARKER_7f3a`. Tidak ada media nyata, token, atau
-kredensial dalam fixture.
+Marker: `S1_SYNTHETIC_MEDIA_MARKER_c41d`. Fixture berupa PNG sintetis kecil,
+berkas rusak, dan teks; tidak ada media nyata, token, atau kredensial.
 
 ## CI
 
-Workflow pull request: `.github/workflows/ci.yml`. Nama check yang akan
-diwajibkan: **`web / pr-verify`**. Isinya: `npm ci`, type check, lint, unit test,
-build, dan browser smoke + audit privasi.
+Workflow pull request: `.github/workflows/ci.yml`. Check wajib pada `main`:
+**`web / pr-verify`**. Isinya: `npm ci`, type check, lint, unit test, build, dan
+browser smoke + audit privasi. Branch protection aktif dengan mode strict dan
+`enforce_admins`; PR dengan check gagal tertahan.
 
-Workflow ini belum dijalankan di GitHub pada Sprint 0 karena push/PR memerlukan
-otorisasi terpisah. Perintah lokal di atas adalah padanan yang dijalankan CI.
+## Verifikasi manual yang tersisa
+
+Perangkat nyata iOS Safari dan Chrome Android belum diuji pada mesin ini.
+Perilaku izin, orientasi, dan autoplay perlu dicatat saat perangkat tersedia;
+lihat tindak lanjut CP-03 di `docs/prd/sprint-1.md`.
