@@ -1,0 +1,211 @@
+{
+  "version": 2,
+  "id": "studio-hijau",
+  "name": "Studio Hijau",
+  "isNew": true,
+  "variants": {
+    "3": {
+      "canvas": {
+        "width": 900,
+        "height": 2700,
+        "background": "#DCE8DF"
+      },
+      "slots": [
+        {
+          "source": "frame-1",
+          "x": 60,
+          "y": 90,
+          "width": 780,
+          "height": 720,
+          "placeholder": "#B8CDBE"
+        },
+        {
+          "source": "frame-2",
+          "x": 60,
+          "y": 870,
+          "width": 780,
+          "height": 720,
+          "placeholder": "#CDB8C6"
+        },
+        {
+          "source": "frame-3",
+          "x": 60,
+          "y": 1650,
+          "width": 780,
+          "height": 720,
+          "placeholder": "#B8C4CD"
+        }
+      ],
+      "decorations": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 2460,
+          "width": 900,
+          "height": 120,
+          "color": "#2F5D50"
+        }
+      ],
+      "overlays": [
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 90,
+          "width": 780,
+          "height": 720,
+          "lineWidth": 6,
+          "color": "#2F5D50"
+        },
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 870,
+          "width": 780,
+          "height": 720,
+          "lineWidth": 6,
+          "color": "#2F5D50"
+        },
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 1650,
+          "width": 780,
+          "height": 720,
+          "lineWidth": 6,
+          "color": "#2F5D50"
+        },
+        {
+          "type": "circle",
+          "cx": 90,
+          "cy": 2520,
+          "r": 24,
+          "color": "#A8C3B0"
+        },
+        {
+          "type": "circle",
+          "cx": 450,
+          "cy": 2520,
+          "r": 24,
+          "color": "#A8C3B0"
+        },
+        {
+          "type": "circle",
+          "cx": 810,
+          "cy": 2520,
+          "r": 24,
+          "color": "#A8C3B0"
+        }
+      ]
+    },
+    "4": {
+      "canvas": {
+        "width": 900,
+        "height": 2700,
+        "background": "#DCE8DF"
+      },
+      "slots": [
+        {
+          "source": "frame-1",
+          "x": 60,
+          "y": 90,
+          "width": 780,
+          "height": 540,
+          "placeholder": "#B8CDBE"
+        },
+        {
+          "source": "frame-2",
+          "x": 60,
+          "y": 690,
+          "width": 780,
+          "height": 540,
+          "placeholder": "#CDB8C6"
+        },
+        {
+          "source": "frame-3",
+          "x": 60,
+          "y": 1290,
+          "width": 780,
+          "height": 540,
+          "placeholder": "#B8C4CD"
+        },
+        {
+          "source": "frame-4",
+          "x": 60,
+          "y": 1890,
+          "width": 780,
+          "height": 540,
+          "placeholder": "#CDC4B8"
+        }
+      ],
+      "decorations": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 2460,
+          "width": 900,
+          "height": 120,
+          "color": "#2F5D50"
+        }
+      ],
+      "overlays": [
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 90,
+          "width": 780,
+          "height": 540,
+          "lineWidth": 6,
+          "color": "#2F5D50"
+        },
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 690,
+          "width": 780,
+          "height": 540,
+          "lineWidth": 6,
+          "color": "#2F5D50"
+        },
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 1290,
+          "width": 780,
+          "height": 540,
+          "lineWidth": 6,
+          "color": "#2F5D50"
+        },
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 1890,
+          "width": 780,
+          "height": 540,
+          "lineWidth": 6,
+          "color": "#2F5D50"
+        },
+        {
+          "type": "circle",
+          "cx": 90,
+          "cy": 2520,
+          "r": 24,
+          "color": "#A8C3B0"
+        },
+        {
+          "type": "circle",
+          "cx": 450,
+          "cy": 2520,
+          "r": 24,
+          "color": "#A8C3B0"
+        },
+        {
+          "type": "circle",
+          "cx": 810,
+          "cy": 2520,
+          "r": 24,
+          "color": "#A8C3B0"
+        }
+      ]
+    }
+  }
+}

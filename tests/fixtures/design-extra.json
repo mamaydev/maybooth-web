@@ -1,0 +1,102 @@
+{
+  "version": 2,
+  "id": "uji-ekstra",
+  "name": "Uji Ekstra",
+  "isNew": true,
+  "variants": {
+    "3": {
+      "canvas": { "width": 900, "height": 2700, "background": "#EDE7F6" },
+      "slots": [
+        {
+          "source": "frame-1",
+          "x": 60,
+          "y": 60,
+          "width": 780,
+          "height": 840,
+          "placeholder": "#B39DDB"
+        },
+        {
+          "source": "frame-2",
+          "x": 60,
+          "y": 930,
+          "width": 780,
+          "height": 840,
+          "placeholder": "#9FA8DA"
+        },
+        {
+          "source": "frame-3",
+          "x": 60,
+          "y": 1800,
+          "width": 780,
+          "height": 840,
+          "placeholder": "#80CBC4"
+        }
+      ],
+      "decorations": [
+        { "type": "rect", "x": 0, "y": 0, "width": 900, "height": 24, "color": "#4527A0" }
+      ],
+      "overlays": [
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 60,
+          "width": 780,
+          "height": 840,
+          "lineWidth": 4,
+          "color": "#4527A0"
+        }
+      ]
+    },
+    "4": {
+      "canvas": { "width": 900, "height": 2700, "background": "#EDE7F6" },
+      "slots": [
+        {
+          "source": "frame-1",
+          "x": 60,
+          "y": 105,
+          "width": 780,
+          "height": 600,
+          "placeholder": "#B39DDB"
+        },
+        {
+          "source": "frame-2",
+          "x": 60,
+          "y": 735,
+          "width": 780,
+          "height": 600,
+          "placeholder": "#9FA8DA"
+        },
+        {
+          "source": "frame-3",
+          "x": 60,
+          "y": 1365,
+          "width": 780,
+          "height": 600,
+          "placeholder": "#80CBC4"
+        },
+        {
+          "source": "frame-4",
+          "x": 60,
+          "y": 1995,
+          "width": 780,
+          "height": 600,
+          "placeholder": "#FFAB91"
+        }
+      ],
+      "decorations": [
+        { "type": "rect", "x": 0, "y": 0, "width": 900, "height": 24, "color": "#4527A0" }
+      ],
+      "overlays": [
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 105,
+          "width": 780,
+          "height": 600,
+          "lineWidth": 4,
+          "color": "#4527A0"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "version": 2,
+  "id": "kolase-kisi",
+  "name": "Kolase Kisi",
+  "variants": {
+    "3": {
+      "canvas": {
+        "width": 900,
+        "height": 2700,
+        "background": "#E8F1EA"
+      },
+      "slots": [
+        {
+          "source": "frame-1",
+          "x": 60,
+          "y": 60,
+          "width": 780,
+          "height": 1500,
+          "placeholder": "#BFD8C8"
+        },
+        {
+          "source": "frame-2",
+          "x": 60,
+          "y": 1590,
+          "width": 375,
+          "height": 990,
+          "placeholder": "#C8BFD8"
+        },
+        {
+          "source": "frame-3",
+          "x": 465,
+          "y": 1590,
+          "width": 375,
+          "height": 990,
+          "placeholder": "#D8C8BF"
+        }
+      ],
+      "decorations": [],
+      "overlays": [
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 60,
+          "width": 780,
+          "height": 1500,
+          "lineWidth": 6,
+          "color": "#2F5D50"
+        },
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 1590,
+          "width": 375,
+          "height": 990,
+          "lineWidth": 6,
+          "color": "#2F5D50"
+        },
+        {
+          "type": "stroke",
+          "x": 465,
+          "y": 1590,
+          "width": 375,
+          "height": 990,
+          "lineWidth": 6,
+          "color": "#2F5D50"
+        }
+      ]
+    },
+    "4": {
+      "canvas": {
+        "width": 900,
+        "height": 2700,
+        "background": "#E8F1EA"
+      },
+      "slots": [
+        {
+          "source": "frame-1",
+          "x": 60,
+          "y": 60,
+          "width": 390,
+          "height": 1260,
+          "placeholder": "#BFD8C8"
+        },
+        {
+          "source": "frame-2",
+          "x": 450,
+          "y": 60,
+          "width": 390,
+          "height": 1260,
+          "placeholder": "#C8BFD8"
+        },
+        {
+          "source": "frame-3",
+          "x": 60,
+          "y": 1350,
+          "width": 390,
+          "height": 1260,
+          "placeholder": "#D8C8BF"
+        },
+        {
+          "source": "frame-4",
+          "x": 450,
+          "y": 1350,
+          "width": 390,
+          "height": 1260,
+          "placeholder": "#BFD8D8"
+        }
+      ],
+      "decorations": [],
+      "overlays": [
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 60,
+          "width": 390,
+          "height": 1260,
+          "lineWidth": 6,
+          "color": "#2F5D50"
+        },
+        {
+          "type": "stroke",
+          "x": 450,
+          "y": 60,
+          "width": 390,
+          "height": 1260,
+          "lineWidth": 6,
+          "color": "#2F5D50"
+        },
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 1350,
+          "width": 390,
+          "height": 1260,
+          "lineWidth": 6,
+          "color": "#2F5D50"
+        },
+        {
+          "type": "stroke",
+          "x": 450,
+          "y": 1350,
+          "width": 390,
+          "height": 1260,
+          "lineWidth": 6,
+          "color": "#2F5D50"
+        }
+      ]
+    }
+  }
+}

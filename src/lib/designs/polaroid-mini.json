@@ -1,0 +1,271 @@
+{
+  "version": 2,
+  "id": "polaroid-mini",
+  "name": "Polaroid Mini",
+  "variants": {
+    "3": {
+      "canvas": {
+        "width": 900,
+        "height": 2700,
+        "background": "#FFFDF8"
+      },
+      "slots": [
+        {
+          "source": "frame-1",
+          "x": 90,
+          "y": 100,
+          "width": 720,
+          "height": 720,
+          "placeholder": "#E8D8C8"
+        },
+        {
+          "source": "frame-2",
+          "x": 90,
+          "y": 860,
+          "width": 720,
+          "height": 720,
+          "placeholder": "#D8E8D8"
+        },
+        {
+          "source": "frame-3",
+          "x": 90,
+          "y": 1620,
+          "width": 720,
+          "height": 720,
+          "placeholder": "#D8D8E8"
+        }
+      ],
+      "decorations": [
+        {
+          "type": "rect",
+          "x": 72,
+          "y": 82,
+          "width": 756,
+          "height": 774,
+          "color": "#FFFFFF"
+        },
+        {
+          "type": "rect",
+          "x": 72,
+          "y": 842,
+          "width": 756,
+          "height": 774,
+          "color": "#FFFFFF"
+        },
+        {
+          "type": "rect",
+          "x": 72,
+          "y": 1602,
+          "width": 756,
+          "height": 774,
+          "color": "#FFFFFF"
+        }
+      ],
+      "overlays": [
+        {
+          "type": "stroke",
+          "x": 90,
+          "y": 100,
+          "width": 720,
+          "height": 720,
+          "lineWidth": 2,
+          "color": "#D8D2C6"
+        },
+        {
+          "type": "line",
+          "x1": 90,
+          "y1": 842,
+          "x2": 810,
+          "y2": 842,
+          "lineWidth": 2,
+          "color": "#E5DED2"
+        },
+        {
+          "type": "stroke",
+          "x": 90,
+          "y": 860,
+          "width": 720,
+          "height": 720,
+          "lineWidth": 2,
+          "color": "#D8D2C6"
+        },
+        {
+          "type": "line",
+          "x1": 90,
+          "y1": 1602,
+          "x2": 810,
+          "y2": 1602,
+          "lineWidth": 2,
+          "color": "#E5DED2"
+        },
+        {
+          "type": "stroke",
+          "x": 90,
+          "y": 1620,
+          "width": 720,
+          "height": 720,
+          "lineWidth": 2,
+          "color": "#D8D2C6"
+        },
+        {
+          "type": "line",
+          "x1": 90,
+          "y1": 2362,
+          "x2": 810,
+          "y2": 2362,
+          "lineWidth": 2,
+          "color": "#E5DED2"
+        }
+      ]
+    },
+    "4": {
+      "canvas": {
+        "width": 900,
+        "height": 2700,
+        "background": "#FFFDF8"
+      },
+      "slots": [
+        {
+          "source": "frame-1",
+          "x": 90,
+          "y": 100,
+          "width": 720,
+          "height": 560,
+          "placeholder": "#E8D8C8"
+        },
+        {
+          "source": "frame-2",
+          "x": 90,
+          "y": 700,
+          "width": 720,
+          "height": 560,
+          "placeholder": "#D8E8D8"
+        },
+        {
+          "source": "frame-3",
+          "x": 90,
+          "y": 1300,
+          "width": 720,
+          "height": 560,
+          "placeholder": "#D8D8E8"
+        },
+        {
+          "source": "frame-4",
+          "x": 90,
+          "y": 1900,
+          "width": 720,
+          "height": 560,
+          "placeholder": "#E8E8D8"
+        }
+      ],
+      "decorations": [
+        {
+          "type": "rect",
+          "x": 72,
+          "y": 82,
+          "width": 756,
+          "height": 614,
+          "color": "#FFFFFF"
+        },
+        {
+          "type": "rect",
+          "x": 72,
+          "y": 682,
+          "width": 756,
+          "height": 614,
+          "color": "#FFFFFF"
+        },
+        {
+          "type": "rect",
+          "x": 72,
+          "y": 1282,
+          "width": 756,
+          "height": 614,
+          "color": "#FFFFFF"
+        },
+        {
+          "type": "rect",
+          "x": 72,
+          "y": 1882,
+          "width": 756,
+          "height": 614,
+          "color": "#FFFFFF"
+        }
+      ],
+      "overlays": [
+        {
+          "type": "stroke",
+          "x": 90,
+          "y": 100,
+          "width": 720,
+          "height": 560,
+          "lineWidth": 2,
+          "color": "#D8D2C6"
+        },
+        {
+          "type": "line",
+          "x1": 90,
+          "y1": 682,
+          "x2": 810,
+          "y2": 682,
+          "lineWidth": 2,
+          "color": "#E5DED2"
+        },
+        {
+          "type": "stroke",
+          "x": 90,
+          "y": 700,
+          "width": 720,
+          "height": 560,
+          "lineWidth": 2,
+          "color": "#D8D2C6"
+        },
+        {
+          "type": "line",
+          "x1": 90,
+          "y1": 1282,
+          "x2": 810,
+          "y2": 1282,
+          "lineWidth": 2,
+          "color": "#E5DED2"
+        },
+        {
+          "type": "stroke",
+          "x": 90,
+          "y": 1300,
+          "width": 720,
+          "height": 560,
+          "lineWidth": 2,
+          "color": "#D8D2C6"
+        },
+        {
+          "type": "line",
+          "x1": 90,
+          "y1": 1882,
+          "x2": 810,
+          "y2": 1882,
+          "lineWidth": 2,
+          "color": "#E5DED2"
+        },
+        {
+          "type": "stroke",
+          "x": 90,
+          "y": 1900,
+          "width": 720,
+          "height": 560,
+          "lineWidth": 2,
+          "color": "#D8D2C6"
+        },
+        {
+          "type": "line",
+          "x1": 90,
+          "y1": 2482,
+          "x2": 810,
+          "y2": 2482,
+          "lineWidth": 2,
+          "color": "#E5DED2"
+        }
+      ]
+    }
+  }
+}
