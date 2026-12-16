@@ -54,8 +54,13 @@ test('halaman masuk menampilkan empat mode tanpa meminta kamera', async ({ page 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pilih mode');
   await expect(page.getByRole('button', { name: 'Kamera', exact: true })).toBeEnabled();
   await expect(page.getByRole('button', { name: 'Unggah', exact: true })).toBeEnabled();
-  await expect(page.getByRole('button', { name: 'Room — Segera hadir' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Room', exact: true })).toBeEnabled();
   await expect(page.getByRole('button', { name: 'Flipbook — Segera hadir' })).toBeDisabled();
+  await expect(
+    page.getByText(
+      'Room mengirim satu foto tiap peserta ke server Maybooth hanya untuk menyusun strip bersama, lalu menghapusnya otomatis.'
+    )
+  ).toBeVisible();
 
   expect(await cameraCalls(page)).toBe(0);
 
