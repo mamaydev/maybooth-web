@@ -32,6 +32,16 @@ test('kontrol negatif: alur unggah, editor, dan reset tidak mengirim media', asy
   ]);
   await expect(page.locator('[data-filled="true"]')).toHaveCount(4);
 
+  await page.getByTestId('design-film-perak').click();
+  await expect(page.getByTestId('strip-preview-canvas')).toHaveAttribute(
+    'data-design-id',
+    'film-perak'
+  );
+  await expect(page.getByTestId('strip-preview-canvas')).toHaveAttribute(
+    'data-images-ready',
+    'true'
+  );
+
   await page.getByTestId('frame-1').click();
   await page.getByTestId('zoom').evaluate((element) => {
     const input = element as HTMLInputElement;

@@ -103,6 +103,18 @@ export const copy = {
   resetConfirm: 'Ya, reset',
   resetDone: 'Sesi direset.',
 
+  stripHeading: 'Pratinjau strip',
+  stripIntro: 'Pratinjau memakai frame dan pengaturan yang sama dengan sesi ini.',
+  stripEmpty: 'Ambil 3 atau 4 foto untuk melihat strip.',
+  stripEmptyHint: 'Desain dapat dipilih sekarang; pratinjau muncul setelah foto cukup.',
+  stripDesignLegend: 'Desain strip',
+  stripDesignHint: 'Pindah desain tidak mengubah foto atau urutannya.',
+  stripDesignNew: 'Baru',
+  stripDesignSelected: (name: string) => `Desain ${name} dipilih.`,
+  stripPreviewLabel: (name: string, count: number) =>
+    `Pratinjau strip ${name} dengan ${count} foto`,
+  stripStatus: (name: string, count: number) => `${name} · ${count} foto`,
+
   uploadTitle: 'Unggah foto',
   uploadHelp:
     'Pilih 1–4 foto. Format JPEG, PNG, atau WebP, maksimal 20 MB per foto.',

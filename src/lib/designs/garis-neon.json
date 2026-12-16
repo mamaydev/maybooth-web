@@ -1,0 +1,251 @@
+{
+  "version": 2,
+  "id": "garis-neon",
+  "name": "Garis Neon",
+  "variants": {
+    "3": {
+      "canvas": {
+        "width": 900,
+        "height": 2700,
+        "background": "#0B0F14"
+      },
+      "slots": [
+        {
+          "source": "frame-1",
+          "x": 80,
+          "y": 60,
+          "width": 740,
+          "height": 840,
+          "placeholder": "#16342E"
+        },
+        {
+          "source": "frame-2",
+          "x": 80,
+          "y": 930,
+          "width": 740,
+          "height": 840,
+          "placeholder": "#341626"
+        },
+        {
+          "source": "frame-3",
+          "x": 80,
+          "y": 1800,
+          "width": 740,
+          "height": 840,
+          "placeholder": "#1E1634"
+        }
+      ],
+      "decorations": [
+        {
+          "type": "line",
+          "x1": 40,
+          "y1": 40,
+          "x2": 860,
+          "y2": 40,
+          "lineWidth": 6,
+          "color": "#39FFB6"
+        },
+        {
+          "type": "line",
+          "x1": 40,
+          "y1": 2660,
+          "x2": 860,
+          "y2": 2660,
+          "lineWidth": 6,
+          "color": "#FF4D8D"
+        }
+      ],
+      "overlays": [
+        {
+          "type": "stroke",
+          "x": 80,
+          "y": 60,
+          "width": 740,
+          "height": 840,
+          "lineWidth": 4,
+          "color": "#39FFB6"
+        },
+        {
+          "type": "stroke",
+          "x": 72,
+          "y": 52,
+          "width": 756,
+          "height": 856,
+          "lineWidth": 2,
+          "color": "#FF4D8D"
+        },
+        {
+          "type": "stroke",
+          "x": 80,
+          "y": 930,
+          "width": 740,
+          "height": 840,
+          "lineWidth": 4,
+          "color": "#39FFB6"
+        },
+        {
+          "type": "stroke",
+          "x": 72,
+          "y": 922,
+          "width": 756,
+          "height": 856,
+          "lineWidth": 2,
+          "color": "#FF4D8D"
+        },
+        {
+          "type": "stroke",
+          "x": 80,
+          "y": 1800,
+          "width": 740,
+          "height": 840,
+          "lineWidth": 4,
+          "color": "#39FFB6"
+        },
+        {
+          "type": "stroke",
+          "x": 72,
+          "y": 1792,
+          "width": 756,
+          "height": 856,
+          "lineWidth": 2,
+          "color": "#FF4D8D"
+        }
+      ]
+    },
+    "4": {
+      "canvas": {
+        "width": 900,
+        "height": 2700,
+        "background": "#0B0F14"
+      },
+      "slots": [
+        {
+          "source": "frame-1",
+          "x": 80,
+          "y": 105,
+          "width": 740,
+          "height": 600,
+          "placeholder": "#16342E"
+        },
+        {
+          "source": "frame-2",
+          "x": 80,
+          "y": 735,
+          "width": 740,
+          "height": 600,
+          "placeholder": "#341626"
+        },
+        {
+          "source": "frame-3",
+          "x": 80,
+          "y": 1365,
+          "width": 740,
+          "height": 600,
+          "placeholder": "#1E1634"
+        },
+        {
+          "source": "frame-4",
+          "x": 80,
+          "y": 1995,
+          "width": 740,
+          "height": 600,
+          "placeholder": "#342E16"
+        }
+      ],
+      "decorations": [
+        {
+          "type": "line",
+          "x1": 40,
+          "y1": 40,
+          "x2": 860,
+          "y2": 40,
+          "lineWidth": 6,
+          "color": "#39FFB6"
+        },
+        {
+          "type": "line",
+          "x1": 40,
+          "y1": 2660,
+          "x2": 860,
+          "y2": 2660,
+          "lineWidth": 6,
+          "color": "#FF4D8D"
+        }
+      ],
+      "overlays": [
+        {
+          "type": "stroke",
+          "x": 80,
+          "y": 105,
+          "width": 740,
+          "height": 600,
+          "lineWidth": 4,
+          "color": "#39FFB6"
+        },
+        {
+          "type": "stroke",
+          "x": 72,
+          "y": 97,
+          "width": 756,
+          "height": 616,
+          "lineWidth": 2,
+          "color": "#FF4D8D"
+        },
+        {
+          "type": "stroke",
+          "x": 80,
+          "y": 735,
+          "width": 740,
+          "height": 600,
+          "lineWidth": 4,
+          "color": "#39FFB6"
+        },
+        {
+          "type": "stroke",
+          "x": 72,
+          "y": 727,
+          "width": 756,
+          "height": 616,
+          "lineWidth": 2,
+          "color": "#FF4D8D"
+        },
+        {
+          "type": "stroke",
+          "x": 80,
+          "y": 1365,
+          "width": 740,
+          "height": 600,
+          "lineWidth": 4,
+          "color": "#39FFB6"
+        },
+        {
+          "type": "stroke",
+          "x": 72,
+          "y": 1357,
+          "width": 756,
+          "height": 616,
+          "lineWidth": 2,
+          "color": "#FF4D8D"
+        },
+        {
+          "type": "stroke",
+          "x": 80,
+          "y": 1995,
+          "width": 740,
+          "height": 600,
+          "lineWidth": 4,
+          "color": "#39FFB6"
+        },
+        {
+          "type": "stroke",
+          "x": 72,
+          "y": 1987,
+          "width": 756,
+          "height": 616,
+          "lineWidth": 2,
+          "color": "#FF4D8D"
+        }
+      ]
+    }
+  }
+}

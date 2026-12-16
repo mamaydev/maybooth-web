@@ -1,52 +1,89 @@
 <script lang="ts">
-  import { copy } from '../copy/id';
-  import {
-    renderStrip,
-    type StripSources,
-    type StripSpec
-  } from '../renderer/render-strip';
+  import { drawStrip } from '../renderer/draw-strip';
+  import type { PhotoCount, StripDesign, StripPhoto } from '../renderer/strip-spec';
 
   interface Props {
-    spec: StripSpec;
-    sources: StripSources;
+    design: StripDesign;
+    photoCount: PhotoCount;
+    photos: readonly StripPhoto[];
     marker: string;
+    label: string;
   }
 
-  let { spec, sources, marker }: Props = $props();
-  let canvas: HTMLCanvasElement | undefined = $state();
+  let { design, photoCount, photos, marker, label }: Props = $props();
 
-  const rendered = $derived(renderStrip(spec, sources));
+  let canvasEl: HTMLCanvasElement | undefined = $state();
+  let images = $state<Readonly<Record<string, HTMLImageElement>>>({});
+  let ready = $state(false);
+  let renderSeq = 0;
+  const urlKey = $derived(photos.map((photo) => photo.url).join('\n'));
 
   $effect(() => {
-    const target = canvas;
-    if (!target) {
+    const urls = urlKey === '' ? [] : urlKey.split('\n');
+    let cancelled = false;
+    images = {};
+    ready = urls.length === 0;
+
+    if (urls.length === 0) {
       return;
     }
-    const context = target.getContext('2d');
-    if (!context) {
-      throw new Error('Konteks Canvas 2D tidak tersedia.');
+
+    void Promise.allSettled(
+      urls.map(async (url) => {
+        const image = new Image();
+        image.src = url;
+        await image.decode();
+        return [url, image] as const;
+      })
+    ).then((results) => {
+      if (cancelled) {
+        return;
+      }
+      const loaded: Record<string, HTMLImageElement> = {};
+      for (const result of results) {
+        if (result.status === 'fulfilled') {
+          loaded[result.value[0]] = result.value[1];
+        }
+      }
+      images = loaded;
+      ready = true;
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  });
+
+  $effect(() => {
+    const target = canvasEl;
+    if (!target || !ready) {
+      return;
     }
-    const image = new ImageData(
-      new Uint8ClampedArray(rendered.data),
-      rendered.width,
-      rendered.height
-    );
-    context.putImageData(image, 0, 0);
+    const duration = drawStrip(target, {
+      design,
+      photoCount,
+      photos,
+      images
+    });
+    target.dataset.renderMs = duration.toFixed(2);
+    target.dataset.imagesReady = 'true';
+    renderSeq += 1;
+    target.dataset.renderSeq = String(renderSeq);
   });
 </script>
 
 <figure class="preview">
-  <div class="canvas-frame" role="img" aria-label={copy.previewAlt}>
+  <div class="canvas-frame" role="img" aria-label={label}>
     <canvas
-      bind:this={canvas}
-      width={rendered.width}
-      height={rendered.height}
+      bind:this={canvasEl}
       aria-hidden="true"
-      data-testid="strip-canvas"
+      data-testid="strip-preview-canvas"
       data-privacy-marker={marker}
+      data-design-id={design.id}
+      data-photo-count={photoCount}
     ></canvas>
   </div>
-  <figcaption>{copy.previewAlt}</figcaption>
+  <figcaption>{design.name} · {photoCount} foto</figcaption>
 </figure>
 
 <style>
@@ -57,12 +94,15 @@
     gap: var(--space-3);
   }
 
+  .canvas-frame {
+    width: min(100%, 300px);
+  }
+
   canvas {
-    width: 240px;
-    max-width: 100%;
+    display: block;
+    width: 100%;
     height: auto;
-    aspect-ratio: 1 / 2;
-    image-rendering: pixelated;
+    aspect-ratio: 1 / 3;
     border: 1px solid var(--color-line);
     border-radius: var(--radius-md);
     background: var(--color-surface);
@@ -70,7 +110,6 @@
   }
 
   figcaption {
-    max-width: 28ch;
     color: var(--color-ink-muted);
     font-size: var(--text-sm);
     text-align: center;
