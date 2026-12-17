@@ -3,7 +3,7 @@
   import ModeCard from './ModeCard.svelte';
 
   interface Props {
-    onselect: (mode: 'camera' | 'upload' | 'room') => void;
+    onselect: (mode: 'camera' | 'upload' | 'room' | 'flipbook') => void;
     onfeedback: () => void;
   }
 
@@ -36,8 +36,7 @@
     <ModeCard
       title={copy.modeFlipbookTitle}
       description={copy.modeFlipbookDescription}
-      status={copy.modeComingSoon}
-      disabled
+      onselect={() => onselect('flipbook')}
     />
   </section>
 
