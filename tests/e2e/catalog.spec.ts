@@ -92,7 +92,7 @@ test('AC-27 katalog API sukses mengganti item dan mempertahankan pilihan berdasa
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Booth unggah');
 
   // Katalog bawaan sudah aktif saat respons API masih ditahan.
-  await expect(page.getByTestId('design-picker').getByRole('button')).toHaveCount(12);
+  await expect(page.getByTestId('design-picker').getByRole('button')).toHaveCount(16);
   await page.getByTestId('design-film-perak').click();
   await expect(page.getByTestId('design-film-perak')).toHaveAttribute(
     'aria-pressed',
@@ -196,7 +196,7 @@ test('AC-27/CP-16 fallback API mati mempertahankan seluruh katalog bawaan dan pr
     }))
   );
 
-  await expect(page.getByTestId('design-picker').getByRole('button')).toHaveCount(12);
+  await expect(page.getByTestId('design-picker').getByRole('button')).toHaveCount(16);
   await expect(page.getByTestId('paper-picker').getByRole('button')).toHaveCount(5);
   await expect(page.getByTestId('filter-picker').getByRole('button')).toHaveCount(8);
   await expect(page.getByTestId('backdrop-picker').getByRole('button')).toHaveCount(13);
@@ -339,7 +339,7 @@ for (const scenario of fallbackScenarios) {
     await handled;
     await page.waitForTimeout(100);
 
-    await expect(page.getByTestId('design-picker').getByRole('button')).toHaveCount(12);
+    await expect(page.getByTestId('design-picker').getByRole('button')).toHaveCount(16);
     await expect(page.getByTestId('paper-picker').getByRole('button')).toHaveCount(5);
     await expect(page.getByTestId('filter-picker').getByRole('button')).toHaveCount(8);
     await expect(page.getByTestId('backdrop-picker').getByRole('button')).toHaveCount(13);
@@ -368,11 +368,11 @@ test('AC-27 timeout 3.000 ms mempertahankan katalog bawaan', async ({ page }) =>
   await page.goto('/');
   await page.getByRole('button', { name: 'Unggah', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Booth unggah');
-  await expect(page.getByTestId('design-picker').getByRole('button')).toHaveCount(12);
+  await expect(page.getByTestId('design-picker').getByRole('button')).toHaveCount(16);
 
   await handled;
   await page.waitForTimeout(100);
-  await expect(page.getByTestId('design-picker').getByRole('button')).toHaveCount(12);
+  await expect(page.getByTestId('design-picker').getByRole('button')).toHaveCount(16);
   await expect(page.getByTestId('filter-asli')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('alert')).toHaveCount(0);
 });

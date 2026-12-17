@@ -4,10 +4,13 @@ import extraDesign from '../../../tests/fixtures/design-extra.json';
 import { validateDesign } from '../renderer/strip-spec';
 import { findDesign, stripDesigns } from './index';
 
-describe('katalog desain S3', () => {
-  it('memuat 12 desain unik', () => {
-    expect(stripDesigns).toHaveLength(12);
-    expect(new Set(stripDesigns.map((design) => design.id)).size).toBe(12);
+describe('katalog desain S3–S7', () => {
+  it('memuat 16 desain unik', () => {
+    expect(stripDesigns).toHaveLength(16);
+    expect(new Set(stripDesigns.map((design) => design.id)).size).toBe(16);
+    expect(stripDesigns.map((design) => design.id)).toEqual(
+      expect.arrayContaining(['album-linen', 'jendela-pagi', 'malam-bintang', 'karnaval-kertas'])
+    );
   });
 
   it('menyediakan varian 3 dan 4 dengan jumlah slot yang tepat', () => {
@@ -29,7 +32,7 @@ describe('katalog desain S3', () => {
     }
   });
 
-  it('menandai enam desain sebagai baru', () => {
+  it('menandai enam desain S3 dan empat desain S7 sebagai baru', () => {
     const newDesigns = stripDesigns.filter((design) => design.isNew);
 
     expect(newDesigns.map((design) => design.id)).toEqual([
@@ -38,7 +41,11 @@ describe('katalog desain S3', () => {
       'bingkai-daun',
       'pita-senja',
       'kisi-biru',
-      'arsip-kota'
+      'arsip-kota',
+      'album-linen',
+      'jendela-pagi',
+      'malam-bintang',
+      'karnaval-kertas'
     ]);
   });
 
@@ -55,6 +62,6 @@ describe('katalog desain S3', () => {
     expect(design.id).toBe('uji-ekstra');
     expect(design.variants['3'].slots).toHaveLength(3);
     expect(design.variants['4'].slots).toHaveLength(4);
-    expect(names.size).toBe(13);
+    expect(names.size).toBe(17);
   });
 });

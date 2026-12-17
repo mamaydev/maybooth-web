@@ -10,6 +10,10 @@ import bingkaiDaun from './bingkai-daun.json';
 import pitaSenja from './pita-senja.json';
 import kisiBiru from './kisi-biru.json';
 import arsipKota from './arsip-kota.json';
+import albumLinen from './album-linen.json';
+import jendelaPagi from './jendela-pagi.json';
+import malamBintang from './malam-bintang.json';
+import karnavalKertas from './karnaval-kertas.json';
 import { validateDesign, type StripDesign } from '../renderer/strip-spec';
 
 /**
@@ -28,7 +32,11 @@ export const stripDesigns: readonly StripDesign[] = [
   bingkaiDaun,
   pitaSenja,
   kisiBiru,
-  arsipKota
+  arsipKota,
+  albumLinen,
+  jendelaPagi,
+  malamBintang,
+  karnavalKertas
 ].map(validateDesign);
 
 export function findDesign(id: string): StripDesign | undefined {

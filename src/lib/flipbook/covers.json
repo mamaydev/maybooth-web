@@ -1,0 +1,642 @@
+[
+  {
+    "version": 1,
+    "id": "fajar-kertas",
+    "name": "Fajar Kertas",
+    "canvas": {
+      "width": 720,
+      "height": 1280,
+      "background": "#F7E8D8"
+    },
+    "window": {
+      "x": 80,
+      "y": 300,
+      "width": 560,
+      "height": 780
+    },
+    "titleArea": {
+      "x": 70,
+      "y": 90,
+      "width": 580,
+      "height": 150,
+      "align": "center",
+      "color": "#2A2438",
+      "fontSize": 52
+    },
+    "decorations": [
+      {
+        "type": "circle",
+        "cx": 640,
+        "cy": 130,
+        "r": 64,
+        "color": "#F2A65A",
+        "opacity": 0.45
+      },
+      {
+        "type": "circle",
+        "cx": 620,
+        "cy": 160,
+        "r": 90,
+        "color": "#F6C28B",
+        "opacity": 0.35
+      },
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 1220,
+        "width": 720,
+        "height": 60,
+        "color": "#2A2438"
+      }
+    ],
+    "overlays": [
+      {
+        "type": "stroke",
+        "x": 80,
+        "y": 300,
+        "width": 560,
+        "height": 780,
+        "lineWidth": 8,
+        "color": "#FFFFFF"
+      },
+      {
+        "type": "stroke",
+        "x": 68,
+        "y": 288,
+        "width": 584,
+        "height": 804,
+        "lineWidth": 3,
+        "color": "#2A2438"
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "id": "ombak-biru",
+    "name": "Ombak Biru",
+    "canvas": {
+      "width": 720,
+      "height": 1280,
+      "background": "#DCEAF4"
+    },
+    "window": {
+      "x": 80,
+      "y": 300,
+      "width": 560,
+      "height": 780
+    },
+    "titleArea": {
+      "x": 70,
+      "y": 90,
+      "width": 580,
+      "height": 150,
+      "align": "center",
+      "color": "#173B57",
+      "fontSize": 52
+    },
+    "decorations": [
+      {
+        "type": "line",
+        "x1": 0,
+        "y1": 1180,
+        "x2": 720,
+        "y2": 1180,
+        "lineWidth": 6,
+        "color": "#4A88B5"
+      },
+      {
+        "type": "line",
+        "x1": 0,
+        "y1": 1210,
+        "x2": 720,
+        "y2": 1210,
+        "lineWidth": 4,
+        "color": "#7BAFCB"
+      },
+      {
+        "type": "line",
+        "x1": 0,
+        "y1": 1238,
+        "x2": 720,
+        "y2": 1238,
+        "lineWidth": 2,
+        "color": "#A9CDE0"
+      }
+    ],
+    "overlays": [
+      {
+        "type": "stroke",
+        "x": 80,
+        "y": 300,
+        "width": 560,
+        "height": 780,
+        "lineWidth": 8,
+        "color": "#FFFFFF"
+      },
+      {
+        "type": "stroke",
+        "x": 68,
+        "y": 288,
+        "width": 584,
+        "height": 804,
+        "lineWidth": 3,
+        "color": "#173B57"
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "id": "rimba-hijau",
+    "name": "Rimba Hijau",
+    "canvas": {
+      "width": 720,
+      "height": 1280,
+      "background": "#E4EFE2"
+    },
+    "window": {
+      "x": 80,
+      "y": 300,
+      "width": 560,
+      "height": 780
+    },
+    "titleArea": {
+      "x": 70,
+      "y": 90,
+      "width": 580,
+      "height": 150,
+      "align": "center",
+      "color": "#244B36",
+      "fontSize": 52
+    },
+    "decorations": [
+      {
+        "type": "circle",
+        "cx": 90,
+        "cy": 140,
+        "r": 80,
+        "color": "#6F9A78",
+        "opacity": 0.3
+      },
+      {
+        "type": "circle",
+        "cx": 620,
+        "cy": 1180,
+        "r": 80,
+        "color": "#4F7A5D",
+        "opacity": 0.25
+      },
+      {
+        "type": "circle",
+        "cx": 110,
+        "cy": 1190,
+        "r": 60,
+        "color": "#8FB596",
+        "opacity": 0.3
+      }
+    ],
+    "overlays": [
+      {
+        "type": "stroke",
+        "x": 80,
+        "y": 300,
+        "width": 560,
+        "height": 780,
+        "lineWidth": 8,
+        "color": "#FFFFFF"
+      },
+      {
+        "type": "stroke",
+        "x": 68,
+        "y": 288,
+        "width": 584,
+        "height": 804,
+        "lineWidth": 3,
+        "color": "#244B36"
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "id": "senja-kota",
+    "name": "Senja Kota",
+    "canvas": {
+      "width": 720,
+      "height": 1280,
+      "background": "#F4D7C2"
+    },
+    "window": {
+      "x": 90,
+      "y": 290,
+      "width": 540,
+      "height": 800
+    },
+    "titleArea": {
+      "x": 70,
+      "y": 90,
+      "width": 580,
+      "height": 150,
+      "align": "center",
+      "color": "#3A2540",
+      "fontSize": 52
+    },
+    "decorations": [
+      {
+        "type": "circle",
+        "cx": 600,
+        "cy": 170,
+        "r": 72,
+        "color": "#F2A65A",
+        "opacity": 0.5
+      },
+      {
+        "type": "rect",
+        "x": 40,
+        "y": 1150,
+        "width": 70,
+        "height": 130,
+        "color": "#5B3A64",
+        "opacity": 0.45
+      },
+      {
+        "type": "rect",
+        "x": 130,
+        "y": 1110,
+        "width": 90,
+        "height": 170,
+        "color": "#5B3A64",
+        "opacity": 0.35
+      },
+      {
+        "type": "rect",
+        "x": 240,
+        "y": 1160,
+        "width": 80,
+        "height": 120,
+        "color": "#5B3A64",
+        "opacity": 0.45
+      },
+      {
+        "type": "rect",
+        "x": 340,
+        "y": 1120,
+        "width": 70,
+        "height": 160,
+        "color": "#5B3A64",
+        "opacity": 0.35
+      },
+      {
+        "type": "rect",
+        "x": 430,
+        "y": 1170,
+        "width": 90,
+        "height": 110,
+        "color": "#5B3A64",
+        "opacity": 0.4
+      },
+      {
+        "type": "rect",
+        "x": 540,
+        "y": 1130,
+        "width": 80,
+        "height": 150,
+        "color": "#5B3A64",
+        "opacity": 0.35
+      },
+      {
+        "type": "rect",
+        "x": 640,
+        "y": 1160,
+        "width": 60,
+        "height": 120,
+        "color": "#5B3A64",
+        "opacity": 0.45
+      }
+    ],
+    "overlays": [
+      {
+        "type": "stroke",
+        "x": 90,
+        "y": 290,
+        "width": 540,
+        "height": 800,
+        "lineWidth": 8,
+        "color": "#FFFFFF"
+      },
+      {
+        "type": "stroke",
+        "x": 78,
+        "y": 278,
+        "width": 564,
+        "height": 824,
+        "lineWidth": 3,
+        "color": "#3A2540"
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "id": "langit-malam",
+    "name": "Langit Malam",
+    "canvas": {
+      "width": 720,
+      "height": 1280,
+      "background": "#111A33"
+    },
+    "window": {
+      "x": 80,
+      "y": 300,
+      "width": 560,
+      "height": 780
+    },
+    "titleArea": {
+      "x": 70,
+      "y": 90,
+      "width": 580,
+      "height": 150,
+      "align": "center",
+      "color": "#F2DFA7",
+      "fontSize": 52
+    },
+    "decorations": [
+      {
+        "type": "circle",
+        "cx": 90,
+        "cy": 110,
+        "r": 5,
+        "color": "#F5F1E6"
+      },
+      {
+        "type": "circle",
+        "cx": 170,
+        "cy": 180,
+        "r": 3,
+        "color": "#F5F1E6"
+      },
+      {
+        "type": "circle",
+        "cx": 620,
+        "cy": 120,
+        "r": 4,
+        "color": "#F5F1E6"
+      },
+      {
+        "type": "circle",
+        "cx": 650,
+        "cy": 210,
+        "r": 3,
+        "color": "#F5F1E6"
+      },
+      {
+        "type": "circle",
+        "cx": 100,
+        "cy": 1180,
+        "r": 4,
+        "color": "#F5F1E6"
+      },
+      {
+        "type": "circle",
+        "cx": 620,
+        "cy": 1200,
+        "r": 5,
+        "color": "#F5F1E6"
+      }
+    ],
+    "overlays": [
+      {
+        "type": "stroke",
+        "x": 80,
+        "y": 300,
+        "width": 560,
+        "height": 780,
+        "lineWidth": 8,
+        "color": "#E7C873"
+      },
+      {
+        "type": "stroke",
+        "x": 68,
+        "y": 288,
+        "width": 584,
+        "height": 804,
+        "lineWidth": 3,
+        "color": "#E7C873"
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "id": "taman-bunga",
+    "name": "Taman Bunga",
+    "canvas": {
+      "width": 720,
+      "height": 1280,
+      "background": "#FBF0E4"
+    },
+    "window": {
+      "x": 80,
+      "y": 300,
+      "width": 560,
+      "height": 780
+    },
+    "titleArea": {
+      "x": 70,
+      "y": 90,
+      "width": 580,
+      "height": 150,
+      "align": "center",
+      "color": "#6B3F4E",
+      "fontSize": 52
+    },
+    "decorations": [
+      {
+        "type": "circle",
+        "cx": 100,
+        "cy": 130,
+        "r": 58,
+        "color": "#F2A7B5",
+        "opacity": 0.45
+      },
+      {
+        "type": "circle",
+        "cx": 150,
+        "cy": 110,
+        "r": 42,
+        "color": "#F6C28B",
+        "opacity": 0.45
+      },
+      {
+        "type": "circle",
+        "cx": 630,
+        "cy": 1180,
+        "r": 66,
+        "color": "#B7D8B1",
+        "opacity": 0.5
+      },
+      {
+        "type": "circle",
+        "cx": 590,
+        "cy": 1220,
+        "r": 44,
+        "color": "#F2A7B5",
+        "opacity": 0.4
+      }
+    ],
+    "overlays": [
+      {
+        "type": "stroke",
+        "x": 80,
+        "y": 300,
+        "width": 560,
+        "height": 780,
+        "lineWidth": 8,
+        "color": "#FFFFFF"
+      },
+      {
+        "type": "stroke",
+        "x": 68,
+        "y": 288,
+        "width": 584,
+        "height": 804,
+        "lineWidth": 3,
+        "color": "#6B3F4E"
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "id": "meja-kopi",
+    "name": "Meja Kopi",
+    "canvas": {
+      "width": 720,
+      "height": 1280,
+      "background": "#EAD9C6"
+    },
+    "window": {
+      "x": 90,
+      "y": 280,
+      "width": 540,
+      "height": 820
+    },
+    "titleArea": {
+      "x": 70,
+      "y": 90,
+      "width": 580,
+      "height": 150,
+      "align": "center",
+      "color": "#3E2A1C",
+      "fontSize": 52
+    },
+    "decorations": [
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 1190,
+        "width": 720,
+        "height": 90,
+        "color": "#8A5A3B",
+        "opacity": 0.35
+      },
+      {
+        "type": "circle",
+        "cx": 610,
+        "cy": 150,
+        "r": 54,
+        "color": "#6B4A32",
+        "opacity": 0.3
+      },
+      {
+        "type": "line",
+        "x1": 540,
+        "y1": 1120,
+        "x2": 690,
+        "y2": 1120,
+        "lineWidth": 6,
+        "color": "#3E2A1C"
+      }
+    ],
+    "overlays": [
+      {
+        "type": "stroke",
+        "x": 90,
+        "y": 280,
+        "width": 540,
+        "height": 820,
+        "lineWidth": 8,
+        "color": "#FFFFFF"
+      },
+      {
+        "type": "stroke",
+        "x": 78,
+        "y": 268,
+        "width": 564,
+        "height": 844,
+        "lineWidth": 3,
+        "color": "#3E2A1C"
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "id": "krem-sederhana",
+    "name": "Krem Sederhana",
+    "canvas": {
+      "width": 720,
+      "height": 1280,
+      "background": "#F7F1E3"
+    },
+    "window": {
+      "x": 80,
+      "y": 300,
+      "width": 560,
+      "height": 780
+    },
+    "titleArea": {
+      "x": 70,
+      "y": 90,
+      "width": 580,
+      "height": 150,
+      "align": "center",
+      "color": "#2B2B2B",
+      "fontSize": 52
+    },
+    "decorations": [
+      {
+        "type": "line",
+        "x1": 50,
+        "y1": 50,
+        "x2": 670,
+        "y2": 50,
+        "lineWidth": 4,
+        "color": "#B8A88F"
+      },
+      {
+        "type": "line",
+        "x1": 50,
+        "y1": 1230,
+        "x2": 670,
+        "y2": 1230,
+        "lineWidth": 4,
+        "color": "#B8A88F"
+      }
+    ],
+    "overlays": [
+      {
+        "type": "stroke",
+        "x": 80,
+        "y": 300,
+        "width": 560,
+        "height": 780,
+        "lineWidth": 6,
+        "color": "#2B2B2B"
+      },
+      {
+        "type": "stroke",
+        "x": 68,
+        "y": 288,
+        "width": 584,
+        "height": 804,
+        "lineWidth": 2,
+        "color": "#B8A88F"
+      }
+    ]
+  }
+]

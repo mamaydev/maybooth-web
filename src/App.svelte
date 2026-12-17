@@ -6,6 +6,7 @@
   import type { Catalog } from './lib/catalog/types';
   import Booth from './lib/components/Booth.svelte';
   import FeedbackDialog from './lib/components/FeedbackDialog.svelte';
+  import FlipbookScreen from './lib/components/FlipbookScreen.svelte';
   import ModeSelect from './lib/components/ModeSelect.svelte';
   import RoomEntry from './lib/components/RoomEntry.svelte';
   import RoomScreen from './lib/components/RoomScreen.svelte';
@@ -14,6 +15,7 @@
   type Route =
     | { kind: 'select' }
     | { kind: 'booth'; mode: 'camera' | 'upload' }
+    | { kind: 'flipbook' }
     | { kind: 'room-entry' }
     | { kind: 'room'; roomId: string; code: string };
 
@@ -34,6 +36,9 @@
       return { kind: 'select' };
     }
     const path = location.pathname.replace(/\/+$/, '') || '/';
+    if (path === '/flipbook') {
+      return { kind: 'flipbook' };
+    }
     if (path === '/room') {
       return { kind: 'room-entry' };
     }
@@ -59,6 +64,9 @@
   let feedbackOpen = $state(false);
 
   const pageTitle = $derived.by(() => {
+    if (route.kind === 'flipbook') {
+      return `${copy.appName} — ${copy.modeFlipbookTitle}`;
+    }
     if (route.kind === 'room' || route.kind === 'room-entry') {
       return `${copy.appName} — ${copy.modeRoomTitle}`;
     }
@@ -82,10 +90,15 @@
     };
   });
 
-  function handleModeSelect(mode: 'camera' | 'upload' | 'room'): void {
+  function handleModeSelect(mode: 'camera' | 'upload' | 'room' | 'flipbook'): void {
     if (mode === 'room') {
       window.history.pushState(null, '', '/room');
       route = { kind: 'room-entry' };
+      return;
+    }
+    if (mode === 'flipbook') {
+      window.history.pushState(null, '', '/flipbook');
+      route = { kind: 'flipbook' };
       return;
     }
     route = { kind: 'booth', mode };
@@ -115,6 +128,8 @@
   />
 {:else if route.kind === 'booth'}
   <Booth initialInput={route.mode} {catalog} onback={goHome} />
+{:else if route.kind === 'flipbook'}
+  <FlipbookScreen {catalog} onback={goHome} />
 {:else if route.kind === 'room-entry'}
   <RoomEntry mode="create" onenter={enterRoom} onback={goHome} />
 {:else}

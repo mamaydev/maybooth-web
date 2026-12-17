@@ -1,0 +1,80 @@
+[
+  {
+    "version": 1,
+    "id": "ombak-senja",
+    "name": "Ombak Senja",
+    "motion": "wave-bands",
+    "palette": [
+      "#F6C28B",
+      "#C97B5A",
+      "#5B3A64"
+    ],
+    "speed": 0.6,
+    "seed": 7
+  },
+  {
+    "version": 1,
+    "id": "bokeh-hangat",
+    "name": "Bokeh Hangat",
+    "motion": "bokeh",
+    "palette": [
+      "#FFE8A3",
+      "#F6C28B",
+      "#E08E45"
+    ],
+    "speed": 0.5,
+    "seed": 11
+  },
+  {
+    "version": 1,
+    "id": "awan-bergerak",
+    "name": "Awan Bergerak",
+    "motion": "cloud-drift",
+    "palette": [
+      "#CFE8FA",
+      "#FFFFFF",
+      "#B8A9E0"
+    ],
+    "speed": 0.4,
+    "seed": 19
+  },
+  {
+    "version": 1,
+    "id": "bintang-berkelip",
+    "name": "Bintang Berkelip",
+    "motion": "twinkle",
+    "palette": [
+      "#101B3A",
+      "#E7C873",
+      "#FFFFFF"
+    ],
+    "speed": 0.8,
+    "seed": 23
+  },
+  {
+    "version": 1,
+    "id": "garis-warna",
+    "name": "Garis Warna",
+    "motion": "moving-stripes",
+    "palette": [
+      "#2A9D8F",
+      "#F4B942",
+      "#E4572E"
+    ],
+    "speed": 0.9,
+    "seed": 31
+  },
+  {
+    "version": 1,
+    "id": "kabut-pagi",
+    "name": "Kabut Pagi",
+    "motion": "gradient-mist",
+    "palette": [
+      "#B7D8B1",
+      "#F4EBDD",
+      "#CFE0F5"
+    ],
+    "speed": 0.3,
+    "seed": 37
+  }
+]

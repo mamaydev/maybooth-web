@@ -1,6 +1,6 @@
 # Maybooth Web
 
-Booth satu perangkat dan room online 2–4 orang (Sprint 6): Svelte 5,
+Booth satu perangkat, room online 2–4 orang, dan flipbook (Sprint 7): Svelte 5,
 TypeScript, dan Vite. Pengguna memilih mode:
 
 - **Kamera / Unggah** — mengambil 1–4 foto, mengatur frame, desain strip, warna
@@ -16,7 +16,14 @@ TypeScript, dan Vite. Pengguna memilih mode:
   adalah satu-satunya mode yang mengirim media ke server Maybooth (satu frame
   per peserta, dihapus otomatis 15 menit setelah sesi selesai atau saat room
   ditutup). Layar room tidak pernah mengklaim semua diproses di perangkat.
-- **Flipbook** — masih "Segera hadir" (Sprint 7).
+- **Flipbook** — `/flipbook` memilih 8 sampul, judul opsional maksimum 24 code
+  point Unicode setelah trim + NFC, filter, dan 6 latar video prosedural;
+  kamera diminta setelah aksi eksplisit; rekam 5 detik dengan progres/batal,
+  pratinjau, rekam ulang, ganti sampul/filter/latar tanpa menghapus rekaman
+  mentah; ekspor video 720 × 1280 (MP4/WebM, 5 dtk, 4 Mbps, tanpa audio) atau
+  GIF 450 × 800 (50 frame × 100 ms, worker `gifenc`), dengan fallback,
+  bagikan, unduh, dan panduan. Seluruh media diproses di perangkat dan hanya hidup di memori
+  sesi; tidak ada unggahan media atau storage persisten.
 
 Katalog aktif dimuat asinkron dari `GET /api/v1/catalog` dengan batas waktu
 3.000 ms dan jatuh ke katalog bawaan tanpa menghentikan booth bila API gagal.
@@ -92,8 +99,11 @@ di `.s6-evidence/README.md` (tidak di-commit).
   katalog aktif (`builtin` dulu lalu diganti hasil `loadCatalog()`), judul
   dinamis, dan buka/tutup dialog masukan.
 - `src/lib/components/ModeSelect.svelte` — halaman masuk, empat kartu mode
-  (Room aktif, Flipbook "Segera hadir"), catatan privasi mode lokal terpisah
+  aktif (Kamera, Unggah, Room, Flipbook), catatan privasi mode lokal terpisah
   dari catatan privasi room, dan tombol "Kirim masukan" di footer.
+- `src/lib/components/FlipbookScreen.svelte` — layar Flipbook lengkap (sampul,
+  judul + penghitung, filter, latar video, izin kamera, rekam 5 dtk, pratinjau,
+  rekam ulang, ekspor video/GIF, fallback, bagikan/unduh/panduan).
 - `src/lib/components/FeedbackDialog.svelte` — dialog modal masukan: kategori
   `Saran`/`Lapor bug`/`Lainnya`, pesan dengan penghitung code point `0/1000`,
   kontak dan referensi media teks opsional, validasi klien, pemetaan galat
@@ -101,10 +111,20 @@ di `.s6-evidence/README.md` (tidak di-commit).
   keadaan mengirim/sukses, fokus terperangkap, Esc, dan `aria-live`; tanpa
   `<input type="file">`.
 - `src/lib/catalog/types.ts`, `builtin.ts` — tipe `Catalog` dan katalog bawaan
-  12 desain, 4 kertas, 8 filter, 12 latar (`source: 'builtin'`).
+  16 desain, 4 kertas, 8 filter, 12 latar, 8 sampul, 6 latar video
+  (`source: 'builtin'`).
 - `src/lib/catalog/validate.ts` — validasi ketat envelope `schema_version: 1`,
-  `renderer {strip_spec: 2, look_spec: 1}`, item per jenis, spec v2/look v1,
-  slug unik, konsistensi `id`/`name`/`is_new`, dan kelompok wajib.
+  `renderer {strip_spec: 2, look_spec: 1, flipbook_cover_spec: 1,
+  video_background_spec: 1}`, item per jenis (termasuk `flipbook_cover` dan
+  `video_background`), spec v2/look v1/flipbook v1, slug unik, konsistensi
+  `id`/`name`/`is_new`, kelompok wajib, dan toleransi API lama tanpa jenis
+  flipbook (memakai bawaan flipbook).
+- `src/lib/flipbook/` — `spec.ts` (validator + katalog sampul/latar video),
+  `compose.ts` (komposisi 720 × 1280: latar video prosedural, kamera berfilter
+  di jendela sampul, overlay + judul), `title.ts` (24 code point setelah trim +
+  NFC), `recorder.ts` (kamera + MediaRecorder 5 dtk, progres, batal, cleanup),
+  `export.ts` + `flipbook-gif.worker.ts` (video MediaRecorder dan GIF worker
+  streaming `gifenc`), unit test.
 - `src/lib/catalog/api.ts` — `loadCatalog` memakai `GET /api/v1/catalog` tanpa
   body/kredensial, `AbortController` + timeout 3.000 ms, dan `null` untuk semua
   kegagalan agar pemanggil memakai katalog bawaan.
@@ -282,7 +302,7 @@ tidak ada media nyata, token, atau kredensial.
 
 Workflow pull request: `.github/workflows/ci.yml`. Check wajib pada `main`:
 **`web / pr-verify`**. Isinya: `npm ci`, type check, lint, unit test, build, dan
-browser e2e + audit privasi, termasuk matriks 12 desain, 4 warna, filter,
+browser e2e + audit privasi, termasuk matriks 16 desain, 4 warna, filter,
 latar, paritas PNG, fallback latar, performa pratinjau, seluruh suite ekspor S4
 (PNG/GIF/video, benchmark, progres/batal, kegagalan/fallback, Web Share, panduan
 simpan, aksesibilitas, memori), suite S5 (katalog API + fallback, dialog

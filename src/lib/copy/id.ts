@@ -8,7 +8,7 @@ export const copy = {
   modeSelectEyebrow: 'Mulai tanpa akun',
   modeSelectTitle: 'Pilih mode',
   modeSelectIntro:
-    'Mulai dari kamera, unggah foto, atau room bersama teman. Flipbook menyusul di sprint berikutnya.',
+    'Mulai dari kamera, unggah foto, room bersama teman, atau flipbook video pendek.',
   modeCameraTitle: 'Kamera',
   modeCameraDescription: 'Ambil 3–4 foto berurutan dengan hitung mundur.',
   modeUploadTitle: 'Unggah',
@@ -17,10 +17,11 @@ export const copy = {
   modeRoomDescription:
     'Buat room 2–4 orang, ambil satu foto masing-masing, lalu unduh strip bersama.',
   modeFlipbookTitle: 'Flipbook',
-  modeFlipbookDescription: 'Rekam video pendek dan jadikan flipbook.',
+  modeFlipbookDescription:
+    'Pilih sampul, judul, filter, dan latar video lalu rekam flipbook 5 detik.',
   modeComingSoon: 'Segera hadir',
   modePrivacyNote:
-    'Mode kamera dan unggah memproses foto di perangkatmu. Tidak ada foto yang dikirim ke server.',
+    'Mode kamera, unggah, dan flipbook memproses media di perangkatmu. Tidak ada foto atau video yang dikirim ke server.',
   modePrivacyRoomNote:
     'Room mengirim satu foto tiap peserta ke server Maybooth hanya untuk menyusun strip bersama, lalu menghapusnya otomatis.',
   modeCardAction: (title: string) => `Buka mode ${title}`,
@@ -457,5 +458,85 @@ export const copy = {
   roomCloseDialogLabel: 'Tutup dialog',
   roomLeaveTitle: 'Kembali ke pilihan mode?',
   roomLeaveBody:
-    'Sesi room tetap tersimpan di tab ini, tetapi kamu keluar dari layar room. Pembuat yang menutup room akan mengakhiri sesi untuk semua peserta.'
+    'Sesi room tetap tersimpan di tab ini, tetapi kamu keluar dari layar room. Pembuat yang menutup room akan mengakhiri sesi untuk semua peserta.',
+
+  flipbookBack: 'Kembali ke pilihan mode',
+  flipbookEyebrow: 'Flipbook lokal',
+  flipbookHeading: 'Flipbook',
+  flipbookIntro:
+    'Pilih sampul, isi judul, filter, dan latar video lalu rekam 5 detik. Semua media diproses di perangkatmu.',
+  flipbookReloadNote:
+    'Muat ulang halaman akan mengosongkan sesi flipbook ini. Rekaman dan hasil tidak disimpan di perangkat.',
+  flipbookCoverLegend: 'Sampul flipbook',
+  flipbookCoverHint: 'Pilih sampul; pratinjau langsung mengikuti pilihanmu.',
+  flipbookCoverSelected: (name: string) => `Sampul ${name} dipilih.`,
+  flipbookTitleLabel: 'Judul sampul (opsional)',
+  flipbookTitleHint: 'Maksimal 24 karakter. Judul kosong juga boleh.',
+  flipbookTitleCounter: (count: number, max: number) => `${count}/${max}`,
+  flipbookTitleTooLong: 'Judul maksimal 24 karakter.',
+  flipbookTitleInvalid: 'Judul memuat karakter yang tidak didukung.',
+  flipbookFilterLegend: 'Filter foto',
+  flipbookFilterSelected: (name: string) => `Filter ${name} dipilih.`,
+  flipbookBackgroundLegend: 'Latar video',
+  flipbookBackgroundSelected: (name: string) => `Latar ${name} dipilih.`,
+  flipbookCameraHeading: 'Kamera flipbook',
+  flipbookCameraExplain:
+    'Aktifkan kamera untuk merekam flipbook. Media pada mode ini diproses di perangkatmu.',
+  flipbookCameraActivate: 'Buka kamera',
+  flipbookCameraRequesting: 'Meminta izin kamera…',
+  flipbookCameraLabel: 'Pratinjau kamera flipbook',
+  flipbookCameraDenied:
+    'Kamera belum diizinkan. Buka izin lewat ikon di bilah alamat, lalu coba lagi.',
+  flipbookCameraUnavailable: 'Kamera tidak tersedia di perangkat atau peramban ini.',
+  flipbookCameraRetry: 'Coba lagi',
+  flipbookCameraReady: 'Kamera siap. Tekan Mulai rekam untuk merekam 5 detik.',
+  flipbookCameraNotReady: 'Kamera belum siap.',
+  flipbookRecordStart: 'Mulai rekam',
+  flipbookRecordCancel: 'Batal',
+  flipbookRecordProgress: (percent: number) => `Merekam… ${percent}%`,
+  flipbookRecordDone: 'Rekaman siap dipratinjau.',
+  flipbookRecordCancelled: 'Rekaman dibatalkan. Buffer rekaman sudah dibersihkan.',
+  flipbookRecordFailed: 'Rekaman gagal. Coba lagi.',
+  flipbookRecordUnsupported:
+    'Peramban ini tidak mendukung perekaman video. Coba di Safari atau Chrome terbaru.',
+  flipbookRecordAgain: 'Rekam ulang',
+  flipbookPreviewHeading: 'Pratinjau',
+  flipbookPreviewAlt: 'Pratinjau komposisi flipbook',
+  flipbookPreviewPlay: 'Putar pratinjau',
+  flipbookPreviewPause: 'Jeda pratinjau',
+  flipbookPreviewHint: 'Rekaman tersimpan di memori sesi. Ganti sampul, filter, atau latar tanpa menghapus rekaman.',
+  flipbookClipMeta: (seconds: string, kb: number) =>
+    `Rekaman ${seconds} dtk · ${kb} KB`,
+  flipbookExportHeading: 'Ekspor flipbook',
+  flipbookExportIntro: 'Pilih format, lalu bagikan atau unduh hasilnya.',
+  flipbookExportVideo: 'Ekspor video',
+  flipbookExportGif: 'Ekspor GIF',
+  flipbookExporting: (label: string, percent: number) =>
+    `Menyiapkan ${label}… ${percent}%`,
+  flipbookExportCancel: 'Batal',
+  flipbookExportCancelled: 'Ekspor dibatalkan dan berkas sementara dibersihkan.',
+  flipbookExportReady: 'Flipbook siap diunduh atau dibagikan.',
+  flipbookVideoFailed: 'Video gagal dibuat. Coba lagi, atau ekspor GIF.',
+  flipbookGifFailed: 'GIF gagal dibuat. Coba lagi, atau ekspor video.',
+  flipbookExportRetry: 'Coba lagi',
+  flipbookDownload: 'Unduh',
+  flipbookShare: 'Bagikan',
+  flipbookShareTitle: 'Flipbook Maybooth',
+  flipbookShareFailed:
+    'Berbagi tidak tersedia saat ini. Gunakan tombol unduh atau panduan menyimpan.',
+  flipbookDownloadFailed:
+    'Unduhan tidak dapat dijalankan di peramban ini. Ikuti panduan menyimpan di bawah.',
+  flipbookGuideToggle: 'Tidak bisa menyimpan?',
+  flipbookGuideTitle: 'Cara menyimpan hasil',
+  flipbookGuideVideoTouch:
+    'Tekan lama video hasil, lalu pilih Simpan ke Galeri, atau gunakan tombol unduh.',
+  flipbookExportMeta: {
+    video: (width: number, height: number, seconds: string, encodeMs: number) =>
+      `Video ${width} × ${height} · ${seconds} dtk · ${Math.round(encodeMs)} ms`,
+    gif: (width: number, height: number, frames: number, delayMs: number, encodeMs: number) =>
+      `GIF ${width} × ${height} · ${frames} frame · ${delayMs} ms/frame · ${Math.round(encodeMs)} ms`
+  },
+  flipbookResultAlt: 'Hasil GIF flipbook',
+  flipbookResultVideoLabel: 'Hasil video flipbook',
+  flipbookCameraBack: 'Kembali ke pilihan mode'
 } as const;
