@@ -1,0 +1,10 @@
+node_modules
+dist
+.git
+.github
+playwright-report
+test-results
+blob-report
+public/mediapipe
+deploy/.env
+*.log

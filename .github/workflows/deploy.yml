@@ -1,0 +1,63 @@
+name: maybooth-web-deploy
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: maybooth-web-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: web / deploy
+    runs-on: [self-hosted, linux, maybooth-web]
+    if: github.ref == 'refs/heads/main'
+    timeout-minutes: 15
+    env:
+      DEPLOY_DIR: /opt/maybooth-web
+      WEB_IMAGE_TAG: ${{ github.sha }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify SHA is still main head
+        run: |
+          set -euo pipefail
+          remote="$(git ls-remote origin refs/heads/main | awk '{print $1}')"
+          if [ "${remote}" != "${GITHUB_SHA}" ]; then
+            echo "SHA ${GITHUB_SHA} bukan lagi ujung main (${remote}); deploy dilewati."
+            exit 1
+          fi
+
+      - name: Build image
+        run: |
+          set -euo pipefail
+          mkdir -p "${DEPLOY_DIR}"
+          docker build -t "maybooth-web:${GITHUB_SHA}" .
+
+      - name: Deploy with Compose
+        run: |
+          set -euo pipefail
+          cp deploy/docker-compose.yml "${DEPLOY_DIR}/docker-compose.yml"
+          [ -f "${DEPLOY_DIR}/.env" ] || { echo "deploy/.env belum ada di ${DEPLOY_DIR}"; exit 1; }
+          cd "${DEPLOY_DIR}"
+          docker compose up -d --no-build
+          docker compose ps
+
+      - name: Smoke test
+        run: |
+          set -euo pipefail
+          set -a
+          . "${DEPLOY_DIR}/.env"
+          set +a
+          base="http://${WEB_BIND_IP:-127.0.0.1}:80"
+          curl -fsS --max-time 5 "${base}/" >/dev/null
+          curl -fsS --max-time 5 "${base}/flipbook" >/dev/null
+          code="$(curl -sS --max-time 5 -o /dev/null -w '%{http_code}' "${base}/api/v1/catalog")"
+          [ "${code}" = "200" ] || { echo "katalog via web status=${code}"; exit 1; }
