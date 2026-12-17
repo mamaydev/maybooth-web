@@ -9,10 +9,10 @@
 export const STRIP_SPEC_VERSION = 2;
 export const CANVAS_WIDTH = 900;
 export const CANVAS_HEIGHT = 2700;
-export const PHOTO_COUNTS = [3, 4] as const;
+export const PHOTO_COUNTS = [2, 3, 4] as const;
 
 export type PhotoCount = (typeof PHOTO_COUNTS)[number];
-export type VariantKey = '3' | '4';
+export type VariantKey = '2' | '3' | '4';
 
 export interface StripCanvas {
   width: number;
@@ -80,12 +80,18 @@ export interface StripVariant {
   overlays: StripDecoration[];
 }
 
+export interface StripVariants {
+  '2'?: StripVariant;
+  '3': StripVariant;
+  '4': StripVariant;
+}
+
 export interface StripDesign {
   version: number;
   id: string;
   name: string;
   isNew?: boolean;
-  variants: Record<VariantKey, StripVariant>;
+  variants: StripVariants;
 }
 
 export interface PhotoTransform {
@@ -322,8 +328,24 @@ export function validateDesign(value: unknown): StripDesign {
   const isNew = design.isNew === undefined ? undefined : readBoolean(design.isNew, 'Desain isNew');
   const variants = readRecord(design.variants, 'Desain variants');
 
+  for (const key of Object.keys(variants)) {
+    if (key !== '2' && key !== '3' && key !== '4') {
+      throw new Error(
+        `Desain ${name} memakai kunci varian "${key}" yang tidak didukung; gunakan "2", "3", atau "4".`
+      );
+    }
+  }
   if (variants['3'] === undefined || variants['4'] === undefined) {
     throw new Error(`Desain ${name} harus memiliki varian 3 dan 4 foto.`);
+  }
+
+  const parsedVariants: StripVariants = {
+    '3': parseVariant(variants['3'], 3),
+    '4': parseVariant(variants['4'], 4)
+  };
+  if (variants['2'] !== undefined) {
+    const variant2 = parseVariant(variants['2'], 2);
+    parsedVariants['2'] = variant2;
   }
 
   return {
@@ -331,15 +353,20 @@ export function validateDesign(value: unknown): StripDesign {
     id,
     name,
     ...(isNew === undefined ? {} : { isNew }),
-    variants: {
-      '3': parseVariant(variants['3'], 3),
-      '4': parseVariant(variants['4'], 4)
-    }
+    variants: parsedVariants
   };
 }
 
 export function isPhotoCount(value: number): value is PhotoCount {
-  return value === 3 || value === 4;
+  return value === 2 || value === 3 || value === 4;
+}
+
+/** Apakah desain menyediakan varian untuk jumlah foto yang diminta. */
+export function supportsPhotoCount(design: StripDesign, count: number): boolean {
+  if (!isPhotoCount(count)) {
+    return false;
+  }
+  return design.variants[String(count) as VariantKey] !== undefined;
 }
 
 /**
@@ -348,7 +375,7 @@ export function isPhotoCount(value: number): value is PhotoCount {
  */
 export function resolveVariant(design: StripDesign, count: number): StripVariant {
   if (!isPhotoCount(count)) {
-    throw new Error(`Jumlah foto harus 3 atau 4, diterima ${count}.`);
+    throw new Error(`Jumlah foto harus 2, 3, atau 4, diterima ${count}.`);
   }
   const variant = design.variants[String(count) as VariantKey];
   if (!variant) {

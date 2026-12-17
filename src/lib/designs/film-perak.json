@@ -3,6 +3,407 @@
   "id": "film-perak",
   "name": "Film Perak",
   "variants": {
+    "2": {
+      "canvas": {
+        "width": 900,
+        "height": 2700,
+        "background": "#101114"
+      },
+      "slots": [
+        {
+          "source": "frame-1",
+          "x": 110,
+          "y": 405,
+          "width": 680,
+          "height": 900,
+          "placeholder": "#3A3F4A"
+        },
+        {
+          "source": "frame-2",
+          "x": 110,
+          "y": 1395,
+          "width": 680,
+          "height": 900,
+          "placeholder": "#4A3F3A"
+        }
+      ],
+      "decorations": [
+        {
+          "type": "rect",
+          "x": 30,
+          "y": 120,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 840,
+          "y": 120,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 30,
+          "y": 240,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 840,
+          "y": 240,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 30,
+          "y": 360,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 840,
+          "y": 360,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 30,
+          "y": 480,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 840,
+          "y": 480,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 30,
+          "y": 600,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 840,
+          "y": 600,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 30,
+          "y": 720,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 840,
+          "y": 720,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 30,
+          "y": 840,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 840,
+          "y": 840,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 30,
+          "y": 960,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 840,
+          "y": 960,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 30,
+          "y": 1080,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 840,
+          "y": 1080,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 30,
+          "y": 1200,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 840,
+          "y": 1200,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 30,
+          "y": 1320,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 840,
+          "y": 1320,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 30,
+          "y": 1440,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 840,
+          "y": 1440,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 30,
+          "y": 1560,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 840,
+          "y": 1560,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 30,
+          "y": 1680,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 840,
+          "y": 1680,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 30,
+          "y": 1800,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 840,
+          "y": 1800,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 30,
+          "y": 1920,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 840,
+          "y": 1920,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 30,
+          "y": 2040,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 840,
+          "y": 2040,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 30,
+          "y": 2160,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 840,
+          "y": 2160,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 30,
+          "y": 2280,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 840,
+          "y": 2280,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 30,
+          "y": 2400,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 840,
+          "y": 2400,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 30,
+          "y": 2520,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "rect",
+          "x": 840,
+          "y": 2520,
+          "width": 30,
+          "height": 50,
+          "color": "#E8E4DA"
+        }
+      ],
+      "overlays": [
+        {
+          "type": "stroke",
+          "x": 110,
+          "y": 405,
+          "width": 680,
+          "height": 900,
+          "lineWidth": 10,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "stroke",
+          "x": 96,
+          "y": 391,
+          "width": 708,
+          "height": 928,
+          "lineWidth": 2,
+          "color": "#101114"
+        },
+        {
+          "type": "stroke",
+          "x": 110,
+          "y": 1395,
+          "width": 680,
+          "height": 900,
+          "lineWidth": 10,
+          "color": "#E8E4DA"
+        },
+        {
+          "type": "stroke",
+          "x": 96,
+          "y": 1381,
+          "width": 708,
+          "height": 928,
+          "lineWidth": 2,
+          "color": "#101114"
+        }
+      ]
+    },
     "3": {
       "canvas": {
         "width": 900,

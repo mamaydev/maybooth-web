@@ -1,20 +1,38 @@
 # Maybooth Web
 
-Booth satu perangkat Sprint 5: Svelte 5, TypeScript, dan Vite. Pengguna memilih
-mode, mengambil 1–4 foto lewat kamera atau unggahan, mengatur frame dengan zoom
-dan geser, memilih desain strip, warna kertas, filter, dan latar studio, melihat
-pratinjau 900 × 2700, lalu membuka dialog hasil untuk mengunduh atau membagikan
-PNG, GIF animasi, dan video 5 detik. Katalog aktif dimuat asinkron dari
-`GET /api/v1/catalog` dengan batas waktu 3.000 ms dan jatuh ke katalog bawaan
-tanpa menghentikan booth bila API gagal. Footer halaman pilih mode menyediakan
-dialog "Kirim masukan" anonim ke `POST /api/v1/feedback` (JSON tanpa berkas atau
-media). Seluruh media dan turunannya diproses di perangkat; tidak ada unggahan
-media.
+Booth satu perangkat dan room online 2–4 orang (Sprint 6): Svelte 5,
+TypeScript, dan Vite. Pengguna memilih mode:
 
-Konteks workspace (bukan bagian repo ini): `docs/prd/sprint-5.md`,
-`docs/prd/api-contract.md`, `docs/prd/sprint-4.md`, `docs/prd/sprint-3.md`,
-`docs/prd/sprint-2.md`, `docs/prd/template-spec.md`,
-`docs/prd/architecture.md`, `docs/prd/development.md`.
+- **Kamera / Unggah** — mengambil 1–4 foto, mengatur frame, desain strip, warna
+  kertas, filter, latar studio, melihat pratinjau 900 × 2700, lalu mengunduh
+  atau membagikan PNG, GIF animasi, dan video 5 detik. Seluruh media diproses
+  di perangkat; tidak ada unggahan media.
+- **Room online 2–4 orang** — `/room` membuat room (kapasitas 2–4, persetujuan
+  eksplisit, tautan undangan `/room/{id}#kode=…`), lobi dengan kode undangan,
+  peserta, status siap, pengaturan khusus pembuat (desain/kertas/filter/latar/
+  hitung mundur) yang tersinkron lewat WebSocket, hitung mundur tersinkron
+  `time_sync`, satu jepretan kamera per peserta diunggah sementara ke API,
+  komposit strip di klien masing-masing, lalu unduh PNG HD 900 × 2700. Room
+  adalah satu-satunya mode yang mengirim media ke server Maybooth (satu frame
+  per peserta, dihapus otomatis 15 menit setelah sesi selesai atau saat room
+  ditutup). Layar room tidak pernah mengklaim semua diproses di perangkat.
+- **Flipbook** — masih "Segera hadir" (Sprint 7).
+
+Katalog aktif dimuat asinkron dari `GET /api/v1/catalog` dengan batas waktu
+3.000 ms dan jatuh ke katalog bawaan tanpa menghentikan booth bila API gagal.
+Katalog mendukung varian strip `"2"` opsional (minimal 4 desain) di samping
+varian `"3"`/`"4"`; room memfilter desain sesuai kapasitas dan merender slot
+sisa sebagai placeholder bila anggota lebih sedikit dari kapasitas. Footer
+halaman pilih mode menyediakan dialog "Kirim masukan" anonim ke
+`POST /api/v1/feedback` (JSON tanpa berkas atau media). Token room hanya
+disimpan di `sessionStorage` per tab dan tidak pernah masuk URL, WebSocket, atau
+`localStorage`.
+
+Konteks workspace (bukan bagian repo ini): `docs/prd/sprint-6.md`,
+`docs/prd/api-contract.md` (§4 room), `docs/prd/sprint-5.md`,
+`docs/prd/sprint-4.md`, `docs/prd/sprint-3.md`, `docs/prd/sprint-2.md`,
+`docs/prd/template-spec.md`, `docs/prd/architecture.md`,
+`docs/prd/development.md`.
 
 ## Toolchain
 
@@ -30,9 +48,9 @@ npm ci
 npm run dev        # siapkan aset MediaPipe + Vite di http://127.0.0.1:5173
 npm run check      # svelte-check
 npm run lint       # eslint
-npm run test       # vitest: sesi, unggah, kamera, renderer, look, desain, privasi, ekspor, katalog, masukan
+npm run test       # vitest: sesi, unggah, kamera, renderer, look, desain, privasi, ekspor, katalog, masukan, room
 npm run build      # salin WASM MediaPipe + vite build
-npm run test:e2e   # build + Playwright chromium
+npm run test:e2e   # build + Playwright chromium (room memakai server tiruan; live di-skip)
 ```
 
 `dev` dan `build` menjalankan `scripts/prepare-mediapipe.mjs` untuk menyalin
@@ -42,12 +60,40 @@ npm run test:e2e   # build + Playwright chromium
 Konfigurasi Chromium memakai kamera palsu (`--use-fake-device-for-media-stream`)
 agar alur izin dan capture dapat diuji tanpa perangkat nyata.
 
+Proxy Vite `server` (5173) dan `preview` (4173) meneruskan `/api` ke
+`http://127.0.0.1:8080` dengan `ws: true` sehingga REST dan WebSocket room
+same-origin saat dev/e2e.
+
+### Uji live room (opsional, butuh API Go + PostgreSQL)
+
+`tests/e2e/room-live.spec.ts` hanya berjalan bila `S6_LIVE=1` dan API lokal
+tersedia di port `8080` (proxy Vite preview). CI biasa melewatinya. Variabel:
+
+| Variabel | Default | Kegunaan |
+| --- | --- | --- |
+| `S6_LIVE` | kosong | `1` untuk mengaktifkan lima tes live |
+| `S6_EVIDENCE_DIR` | `../.s6-evidence/live` | Folder JSON/PNG/screenshot bukti |
+| `S6_API_BASE` | `http://127.0.0.1:8080` | Base URL API untuk seed/verifikasi langsung |
+| `S6_MAIN_API_LOG` | kosong | Path log stdout API utama untuk pemeriksaan sentinel |
+| `S6_LIFECYCLE_API_BASE` | kosong | API kedua dengan TTL pendek (`8081`) untuk tes lifecycle |
+| `S6_LIFECYCLE_DB_URL` | kosong | Koneksi PostgreSQL database lifecycle (untuk query pembersihan) |
+| `S6_LIFECYCLE_MEDIA_DIR` | kosong | Direktori media API lifecycle (cek berkas/orphan) |
+
+Tes live mencakup alur penuh UI kapasitas 2/3/4 + PNG 900 × 2700 identik,
+pengukuran countdown P-05 (5 pengulangan per kapasitas, latensi 100 ms jitter
+±40 ms lewat harness), putus total 3 detik AC-35, matriks otorisasi/isolasi/
+sentinel log, dan lifecycle AC-37 dengan jam nyata. Detail bukti dan hasil ada
+di `.s6-evidence/README.md` (tidak di-commit).
+
 ## Struktur
 
-- `src/App.svelte` — layar pilih mode/booth, state katalog aktif (`builtin`
-  dulu lalu diganti hasil `loadCatalog()`), dan buka/tutup dialog masukan.
-- `src/lib/components/ModeSelect.svelte` — halaman masuk, empat kartu mode, dan
-  tombol "Kirim masukan" di footer.
+- `src/App.svelte` — routing `/`, `/room`, `/room/{id}` (termasuk kode undangan
+  dari fragmen `#kode=` dan `popstate`), layar pilih mode/booth/room, state
+  katalog aktif (`builtin` dulu lalu diganti hasil `loadCatalog()`), judul
+  dinamis, dan buka/tutup dialog masukan.
+- `src/lib/components/ModeSelect.svelte` — halaman masuk, empat kartu mode
+  (Room aktif, Flipbook "Segera hadir"), catatan privasi mode lokal terpisah
+  dari catatan privasi room, dan tombol "Kirim masukan" di footer.
 - `src/lib/components/FeedbackDialog.svelte` — dialog modal masukan: kategori
   `Saran`/`Lapor bug`/`Lainnya`, pesan dengan penghitung code point `0/1000`,
   kontak dan referensi media teks opsional, validasi klien, pemetaan galat
@@ -106,13 +152,34 @@ agar alur izin dan capture dapat diuji tanpa perangkat nyata.
   timeout muat/inference, dan pemuatan lazy.
 - `src/lib/renderer/draw-strip.ts` — renderer Canvas: background kertas,
   cover-crop, transform, dekorasi, overlay, dan pengukuran setelah flush piksel.
-- `src/lib/designs/` — 12 spec JSON dan katalog yang divalidasi saat dimuat.
+- `src/lib/designs/` — 12 spec JSON dan katalog yang divalidasi saat dimuat;
+  4 desain memiliki varian `"2"` di samping `"3"`/`"4"` (`klasik-kertas`,
+  `film-perak`, `polaroid-mini`, `kolase-kisi`).
 - `src/lib/session/frames.ts` — operasi frame murni dan batas transform.
 - `src/lib/upload/validate.ts` — validasi tipe, ukuran, dan jumlah berkas.
 - `src/lib/camera/camera.ts`, `capture.ts` — constraint kamera, klasifikasi
   galat, dan pengambilan frame ke Blob.
 - `src/lib/audio/feedback.ts` — bunyi timer dan jepretan setelah gestur pengguna.
 - `src/lib/privacy/audit.ts` — penilaian percobaan transfer media.
+- `src/lib/room/` — modul room: `types.ts`, `errors.ts` (`RoomApiError`),
+  `api.ts` (REST `/api/v1/rooms`), `storage.ts` (sesi token di `sessionStorage`
+  per tab), `state.ts` (reducer snapshot + event ber-`seq`, `framesInMemberOrder`),
+  `time.ts` (offset median 3 sampel `time_sync`, sebaran pairwise), `settings.ts`
+  (filter desain per kapasitas, fallback look), `upload.ts` (Idempotency-Key),
+  `connection.ts` (tiket WS sekali pakai, reconnect backoff, time sync),
+  `composite.ts` (komposit klien frame anggota → strip 900 × 2700, slot
+  placeholder bila anggota < kapasitas), `error-messages.ts`, dan `room.test.ts`.
+- `src/lib/components/Room*.svelte`, `ParticipantTile.svelte`,
+  `ConsentDialog.svelte`, `RoomCode.svelte` — layar dan dialog room: form
+  buat/gabung (`RoomEntry`), dialog persetujuan awal/ulang (`ConsentDialog`),
+  lobi (`RoomLobby` + `RoomCamera` + `RoomSettingsPanel` + `ParticipantTile`),
+  layar hitung mundur & ambil/unggah/retry (`RoomCapture`), layar hasil unduh HD
+  (`RoomResult`), dialog konfirmasi/galat (`RoomConfirmDialog`,
+  `RoomErrorDialog`), dan orkestrator (`RoomScreen`).
+- `tests/e2e/support/room-mock.ts` — server room tiruan in-process (REST + WS,
+  tiket sekali pakai, snapshot, event ber-seq, `time_sync`, idempotensi unggah,
+  retensi, hook kegagalan/expiry) untuk e2e CI; `tests/e2e/room.spec.ts` berisi
+  8 tes multi-konteks; `tests/e2e/room-live.spec.ts` berisi 5 tes live gated.
 
 ## Profil uji
 
@@ -166,6 +233,19 @@ dan P-05 bagian S5 di `docs/prd/sprint-5.md` (kontrak final di
 - **Privasi S5 (P-05):** request katalog dan masukan tidak membawa media,
   berkas, cookie, atau Authorization; alur booth dengan katalog aktif tetap 0
   transfer keluar; kontrol positif marker S5 terbukti gagal.
+- **Room S6 (AC-31–37 / CP-19–23):** e2e mock multi-konteks kapasitas 2/3/4
+  (persetujuan batal/lanjut, pengaturan tersinkron, otorisasi 403, siap,
+  hitung mundur, unggah, PNG HD 900 × 2700 identik, unduh, axe kritis 0, token
+  hanya di `sessionStorage`, egress hanya origin aplikasi, pembersihan fragmen
+  undangan, retensi terminal), AC-33 empat kode/pesan berbeda, consent ulang,
+  tutup room + Esc, reconnect + reload tanpa anggota ganda, dan retry unggah
+  dengan `Idempotency-Key` sama. Tes live (gated) memverifikasi alur yang sama
+  terhadap API Go + PostgreSQL, ditambah P-05 countdown ≤250 ms (5 ulangan ×
+  kapasitas 2/3/4 pada latensi 100 ms ±40 ms), putus total 3 detik AC-35,
+  matriks otorisasi/isolasi/sentinel log, dan lifecycle AC-37.
+- **Mode lokal tetap tanpa egress:** regresi booth kamera/unggah/ekspor dan
+  copy privasi mode lokal tidak berubah; hanya layar room yang menyatakan
+  pengiriman satu frame per peserta ke server untuk komposit bersama.
 
 ## Harness privasi
 
@@ -205,9 +285,11 @@ Workflow pull request: `.github/workflows/ci.yml`. Check wajib pada `main`:
 browser e2e + audit privasi, termasuk matriks 12 desain, 4 warna, filter,
 latar, paritas PNG, fallback latar, performa pratinjau, seluruh suite ekspor S4
 (PNG/GIF/video, benchmark, progres/batal, kegagalan/fallback, Web Share, panduan
-simpan, aksesibilitas, memori), serta suite S5 (katalog API + fallback, dialog
-masukan, dan audit privasi katalog/masukan). Branch protection aktif dengan mode
-strict dan `enforce_admins`; PR dengan check gagal tertahan.
+simpan, aksesibilitas, memori), suite S5 (katalog API + fallback, dialog
+masukan, audit privasi katalog/masukan), serta suite S6 (8 e2e room mock dengan
+server tiruan; 5 tes live di-skip karena `S6_LIVE` tidak diatur). Branch
+protection aktif dengan mode strict dan `enforce_admins`; PR dengan check gagal
+tertahan.
 
 ## Verifikasi manual yang tersisa
 
@@ -215,4 +297,8 @@ Perangkat nyata iOS Safari dan Chrome Android belum diuji pada mesin ini.
 Perilaku izin, orientasi, autoplay, pemutaran video MP4 di Safari iOS (AC-22),
 Web Share/unduhan di webview dalam aplikasi (AC-25/CP-14), dan kualitas mask
 rambut/tepi perlu dicatat saat perangkat tersedia; lihat tindak lanjut CP-03 di
-`docs/prd/sprint-1.md` dan CP-03/CP-14 di `docs/prd/sprint-4.md`.
+`docs/prd/sprint-1.md` dan CP-03/CP-14 di `docs/prd/sprint-4.md`. Untuk room:
+uji dua perangkat nyata dengan kamera/izin nyata, WebSocket lewat ingress
+produksi (S8), dan Safari iOS (notifikasi/getUserMedia/unduhan PNG HD) tetap
+terbuka; verifikasi otomatis S6 memakai Chromium headless dengan kamera palsu
+dan backend lokal.

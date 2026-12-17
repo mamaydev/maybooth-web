@@ -17,6 +17,18 @@ describe('katalog desain S3', () => {
     }
   });
 
+  it('menyediakan varian 2 opsional pada minimal empat desain', () => {
+    const withVariant2 = stripDesigns.filter((design) => design.variants['2']);
+
+    expect(withVariant2.map((design) => design.id)).toEqual(
+      expect.arrayContaining(['klasik-kertas', 'film-perak', 'polaroid-mini', 'kolase-kisi'])
+    );
+    expect(withVariant2.length).toBeGreaterThanOrEqual(4);
+    for (const design of withVariant2) {
+      expect(design.variants['2']?.slots, design.id).toHaveLength(2);
+    }
+  });
+
   it('menandai enam desain sebagai baru', () => {
     const newDesigns = stripDesigns.filter((design) => design.isNew);
 
