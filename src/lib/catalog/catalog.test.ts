@@ -39,15 +39,17 @@ function fakeFetch(
 }
 
 describe('katalog bawaan dan fixture kontrak', () => {
-  it('menyediakan 12 desain, 4 kertas, 8 filter, dan 12 latar', () => {
-    expect(builtinCatalog.designs).toHaveLength(12);
+  it('menyediakan 16 desain, 4 kertas, 8 filter, 12 latar, 8 sampul, dan 6 latar video', () => {
+    expect(builtinCatalog.designs).toHaveLength(16);
     expect(builtinCatalog.papers).toHaveLength(4);
     expect(builtinCatalog.filters).toHaveLength(8);
     expect(builtinCatalog.backdrops).toHaveLength(12);
+    expect(builtinCatalog.covers).toHaveLength(8);
+    expect(builtinCatalog.videoBackgrounds).toHaveLength(6);
     expect(builtinCatalog.source).toBe('builtin');
   });
 
-  it('menerima fixture kontrak kanonik dengan empat jenis item', () => {
+  it('menerima fixture kontrak kanonik dengan enam jenis item', () => {
     const raw = loadFixture();
     const catalog = validateCatalogResponse(raw);
 
@@ -58,12 +60,35 @@ describe('katalog bawaan dan fixture kontrak', () => {
     expect(catalog?.papers.map((paper) => paper.id)).toEqual(['kertas-putih']);
     expect(catalog?.filters.map((filter) => filter.id)).toEqual(['asli']);
     expect(catalog?.backdrops.map((backdrop) => backdrop.id)).toEqual(['latar-krem']);
+    expect(catalog?.covers.map((cover) => cover.id)).toEqual(['fajar-kertas']);
+    expect(catalog?.videoBackgrounds.map((bg) => bg.id)).toEqual(['ombak-senja']);
     expect(itemsOf(raw).map((item) => item.kind)).toEqual([
       'strip_design',
       'paper',
       'filter',
-      'background'
+      'background',
+      'flipbook_cover',
+      'video_background'
     ]);
+  });
+
+  it('menerima API lama tanpa jenis flipbook dan memakai bawaan flipbook', () => {
+    const doc = loadFixture();
+    doc.items = itemsOf(doc).filter(
+      (item) => item.kind !== 'flipbook_cover' && item.kind !== 'video_background'
+    );
+    (doc.renderer as JsonObject).flipbook_cover_spec = undefined;
+    (doc.renderer as JsonObject).video_background_spec = undefined;
+    const catalog = validateCatalogResponse(doc);
+    expect(catalog).not.toBeNull();
+    expect(catalog?.covers).toHaveLength(8);
+    expect(catalog?.videoBackgrounds).toHaveLength(6);
+  });
+
+  it('menolak jenis flipbook tanpa versi renderer yang sesuai', () => {
+    const doc = loadFixture();
+    delete (doc.renderer as JsonObject).flipbook_cover_spec;
+    expect(validateCatalogResponse(doc)).toBeNull();
   });
 
   it('menolak nilai yang bukan envelope objek', () => {
@@ -86,7 +111,33 @@ describe('katalog bawaan dan fixture kontrak', () => {
     ['items kosong', (doc) => (doc.items = [])],
     ['item bukan objek', (doc) => itemsOf(doc).push('bukan objek' as unknown as JsonObject)],
     ['kind tak dikenal', (doc) => {
-      itemsOf(doc)[0]!.kind = 'flipbook_cover';
+      itemsOf(doc)[0]!.kind = 'template_lain';
+    }],
+    ['renderer flipbook_cover_spec salah', (doc) => {
+      (doc.renderer as JsonObject).flipbook_cover_spec = 2;
+    }],
+    ['renderer video_background_spec salah', (doc) => {
+      (doc.renderer as JsonObject).video_background_spec = 2;
+    }],
+    ['sampul kanvas salah', (doc) => {
+      const cover = itemsOf(doc).find((item) => item.kind === 'flipbook_cover')!;
+      (specOf(cover).canvas as JsonObject).width = 900;
+    }],
+    ['sampul warna tidak valid', (doc) => {
+      const cover = itemsOf(doc).find((item) => item.kind === 'flipbook_cover')!;
+      specOf(cover).canvas = { width: 720, height: 1280, background: 'krem' };
+    }],
+    ['latar video motion tidak dikenal', (doc) => {
+      const bg = itemsOf(doc).find((item) => item.kind === 'video_background')!;
+      specOf(bg).motion = 'zoom';
+    }],
+    ['latar video palet satu warna', (doc) => {
+      const bg = itemsOf(doc).find((item) => item.kind === 'video_background')!;
+      specOf(bg).palette = ['#FFFFFF'];
+    }],
+    ['latar video speed di luar batas', (doc) => {
+      const bg = itemsOf(doc).find((item) => item.kind === 'video_background')!;
+      specOf(bg).speed = 3;
     }],
     ['slug tidak valid', (doc) => {
       itemsOf(doc)[0]!.slug = 'Klasik_Kertas';
@@ -242,7 +293,7 @@ describe('loadCatalog', () => {
       'mutasi kind tak dikenal',
       async () => {
         const doc = loadFixture();
-        itemsOf(doc)[0]!.kind = 'flipbook_cover';
+        itemsOf(doc)[0]!.kind = 'template_lain';
         return jsonResponse(doc);
       }
     ]

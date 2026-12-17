@@ -1,0 +1,316 @@
+{
+  "version": 2,
+  "id": "karnaval-kertas",
+  "name": "Karnaval Kertas",
+  "isNew": true,
+  "variants": {
+    "3": {
+      "canvas": {
+        "width": 900,
+        "height": 2700,
+        "background": "#FFF8E7"
+      },
+      "slots": [
+        {
+          "source": "frame-1",
+          "x": 70,
+          "y": 80,
+          "width": 760,
+          "height": 820,
+          "placeholder": "#F6DCC8"
+        },
+        {
+          "source": "frame-2",
+          "x": 70,
+          "y": 930,
+          "width": 760,
+          "height": 820,
+          "placeholder": "#D8EFEA"
+        },
+        {
+          "source": "frame-3",
+          "x": 70,
+          "y": 1780,
+          "width": 760,
+          "height": 820,
+          "placeholder": "#FBE9B8"
+        }
+      ],
+      "decorations": [
+        {
+          "type": "circle",
+          "cx": 90,
+          "cy": 90,
+          "r": 44,
+          "color": "#E4572E",
+          "opacity": 0.35
+        },
+        {
+          "type": "circle",
+          "cx": 810,
+          "cy": 90,
+          "r": 44,
+          "color": "#17A398",
+          "opacity": 0.35
+        },
+        {
+          "type": "circle",
+          "cx": 90,
+          "cy": 2610,
+          "r": 44,
+          "color": "#F4B942",
+          "opacity": 0.45
+        },
+        {
+          "type": "circle",
+          "cx": 810,
+          "cy": 2610,
+          "r": 44,
+          "color": "#E4572E",
+          "opacity": 0.35
+        },
+        {
+          "type": "line",
+          "x1": 0,
+          "y1": 30,
+          "x2": 900,
+          "y2": 30,
+          "lineWidth": 6,
+          "color": "#17A398"
+        },
+        {
+          "type": "line",
+          "x1": 0,
+          "y1": 2670,
+          "x2": 900,
+          "y2": 2670,
+          "lineWidth": 6,
+          "color": "#17A398"
+        }
+      ],
+      "overlays": [
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 80,
+          "width": 760,
+          "height": 820,
+          "lineWidth": 5,
+          "color": "#E4572E"
+        },
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 70,
+          "width": 780,
+          "height": 840,
+          "lineWidth": 2,
+          "color": "#F4B942"
+        },
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 930,
+          "width": 760,
+          "height": 820,
+          "lineWidth": 5,
+          "color": "#E4572E"
+        },
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 920,
+          "width": 780,
+          "height": 840,
+          "lineWidth": 2,
+          "color": "#F4B942"
+        },
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 1780,
+          "width": 760,
+          "height": 820,
+          "lineWidth": 5,
+          "color": "#E4572E"
+        },
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 1770,
+          "width": 780,
+          "height": 840,
+          "lineWidth": 2,
+          "color": "#F4B942"
+        }
+      ]
+    },
+    "4": {
+      "canvas": {
+        "width": 900,
+        "height": 2700,
+        "background": "#FFF8E7"
+      },
+      "slots": [
+        {
+          "source": "frame-1",
+          "x": 70,
+          "y": 90,
+          "width": 760,
+          "height": 580,
+          "placeholder": "#F6DCC8"
+        },
+        {
+          "source": "frame-2",
+          "x": 70,
+          "y": 700,
+          "width": 760,
+          "height": 580,
+          "placeholder": "#D8EFEA"
+        },
+        {
+          "source": "frame-3",
+          "x": 70,
+          "y": 1310,
+          "width": 760,
+          "height": 580,
+          "placeholder": "#FBE9B8"
+        },
+        {
+          "source": "frame-4",
+          "x": 70,
+          "y": 1920,
+          "width": 760,
+          "height": 580,
+          "placeholder": "#F6DCC8"
+        }
+      ],
+      "decorations": [
+        {
+          "type": "circle",
+          "cx": 90,
+          "cy": 90,
+          "r": 44,
+          "color": "#E4572E",
+          "opacity": 0.35
+        },
+        {
+          "type": "circle",
+          "cx": 810,
+          "cy": 90,
+          "r": 44,
+          "color": "#17A398",
+          "opacity": 0.35
+        },
+        {
+          "type": "circle",
+          "cx": 90,
+          "cy": 2610,
+          "r": 44,
+          "color": "#F4B942",
+          "opacity": 0.45
+        },
+        {
+          "type": "circle",
+          "cx": 810,
+          "cy": 2610,
+          "r": 44,
+          "color": "#E4572E",
+          "opacity": 0.35
+        },
+        {
+          "type": "line",
+          "x1": 0,
+          "y1": 30,
+          "x2": 900,
+          "y2": 30,
+          "lineWidth": 6,
+          "color": "#17A398"
+        },
+        {
+          "type": "line",
+          "x1": 0,
+          "y1": 2670,
+          "x2": 900,
+          "y2": 2670,
+          "lineWidth": 6,
+          "color": "#17A398"
+        }
+      ],
+      "overlays": [
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 90,
+          "width": 760,
+          "height": 580,
+          "lineWidth": 5,
+          "color": "#E4572E"
+        },
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 80,
+          "width": 780,
+          "height": 600,
+          "lineWidth": 2,
+          "color": "#F4B942"
+        },
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 700,
+          "width": 760,
+          "height": 580,
+          "lineWidth": 5,
+          "color": "#E4572E"
+        },
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 690,
+          "width": 780,
+          "height": 600,
+          "lineWidth": 2,
+          "color": "#F4B942"
+        },
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 1310,
+          "width": 760,
+          "height": 580,
+          "lineWidth": 5,
+          "color": "#E4572E"
+        },
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 1300,
+          "width": 780,
+          "height": 600,
+          "lineWidth": 2,
+          "color": "#F4B942"
+        },
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 1920,
+          "width": 760,
+          "height": 580,
+          "lineWidth": 5,
+          "color": "#E4572E"
+        },
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 1910,
+          "width": 780,
+          "height": 600,
+          "lineWidth": 2,
+          "color": "#F4B942"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "version": 2,
+  "id": "album-linen",
+  "name": "Album Linen",
+  "isNew": true,
+  "variants": {
+    "3": {
+      "canvas": {
+        "width": 900,
+        "height": 2700,
+        "background": "#F4EBDD"
+      },
+      "slots": [
+        {
+          "source": "frame-1",
+          "x": 70,
+          "y": 80,
+          "width": 760,
+          "height": 820,
+          "placeholder": "#E3D4BE"
+        },
+        {
+          "source": "frame-2",
+          "x": 70,
+          "y": 930,
+          "width": 760,
+          "height": 820,
+          "placeholder": "#D8C7B0"
+        },
+        {
+          "source": "frame-3",
+          "x": 70,
+          "y": 1780,
+          "width": 760,
+          "height": 820,
+          "placeholder": "#E3D4BE"
+        }
+      ],
+      "decorations": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "width": 900,
+          "height": 26,
+          "color": "#B79B7A"
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 2674,
+          "width": 900,
+          "height": 26,
+          "color": "#B79B7A"
+        }
+      ],
+      "overlays": [
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 80,
+          "width": 760,
+          "height": 820,
+          "lineWidth": 5,
+          "color": "#B79B7A"
+        },
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 70,
+          "width": 780,
+          "height": 840,
+          "lineWidth": 2,
+          "color": "#FFFFFF"
+        },
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 930,
+          "width": 760,
+          "height": 820,
+          "lineWidth": 5,
+          "color": "#B79B7A"
+        },
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 920,
+          "width": 780,
+          "height": 840,
+          "lineWidth": 2,
+          "color": "#FFFFFF"
+        },
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 1780,
+          "width": 760,
+          "height": 820,
+          "lineWidth": 5,
+          "color": "#B79B7A"
+        },
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 1770,
+          "width": 780,
+          "height": 840,
+          "lineWidth": 2,
+          "color": "#FFFFFF"
+        }
+      ]
+    },
+    "4": {
+      "canvas": {
+        "width": 900,
+        "height": 2700,
+        "background": "#F4EBDD"
+      },
+      "slots": [
+        {
+          "source": "frame-1",
+          "x": 70,
+          "y": 90,
+          "width": 760,
+          "height": 580,
+          "placeholder": "#E3D4BE"
+        },
+        {
+          "source": "frame-2",
+          "x": 70,
+          "y": 700,
+          "width": 760,
+          "height": 580,
+          "placeholder": "#D8C7B0"
+        },
+        {
+          "source": "frame-3",
+          "x": 70,
+          "y": 1310,
+          "width": 760,
+          "height": 580,
+          "placeholder": "#E3D4BE"
+        },
+        {
+          "source": "frame-4",
+          "x": 70,
+          "y": 1920,
+          "width": 760,
+          "height": 580,
+          "placeholder": "#D8C7B0"
+        }
+      ],
+      "decorations": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "width": 900,
+          "height": 26,
+          "color": "#B79B7A"
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 2674,
+          "width": 900,
+          "height": 26,
+          "color": "#B79B7A"
+        }
+      ],
+      "overlays": [
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 90,
+          "width": 760,
+          "height": 580,
+          "lineWidth": 5,
+          "color": "#B79B7A"
+        },
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 80,
+          "width": 780,
+          "height": 600,
+          "lineWidth": 2,
+          "color": "#FFFFFF"
+        },
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 700,
+          "width": 760,
+          "height": 580,
+          "lineWidth": 5,
+          "color": "#B79B7A"
+        },
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 690,
+          "width": 780,
+          "height": 600,
+          "lineWidth": 2,
+          "color": "#FFFFFF"
+        },
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 1310,
+          "width": 760,
+          "height": 580,
+          "lineWidth": 5,
+          "color": "#B79B7A"
+        },
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 1300,
+          "width": 780,
+          "height": 600,
+          "lineWidth": 2,
+          "color": "#FFFFFF"
+        },
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 1920,
+          "width": 760,
+          "height": 580,
+          "lineWidth": 5,
+          "color": "#B79B7A"
+        },
+        {
+          "type": "stroke",
+          "x": 60,
+          "y": 1910,
+          "width": 780,
+          "height": 600,
+          "lineWidth": 2,
+          "color": "#FFFFFF"
+        }
+      ]
+    }
+  }
+}

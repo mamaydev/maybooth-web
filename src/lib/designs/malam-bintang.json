@@ -1,0 +1,281 @@
+{
+  "version": 2,
+  "id": "malam-bintang",
+  "name": "Malam Bintang",
+  "isNew": true,
+  "variants": {
+    "3": {
+      "canvas": {
+        "width": 900,
+        "height": 2700,
+        "background": "#121A2E"
+      },
+      "slots": [
+        {
+          "source": "frame-1",
+          "x": 70,
+          "y": 80,
+          "width": 760,
+          "height": 820,
+          "placeholder": "#24304D"
+        },
+        {
+          "source": "frame-2",
+          "x": 70,
+          "y": 930,
+          "width": 760,
+          "height": 820,
+          "placeholder": "#24304D"
+        },
+        {
+          "source": "frame-3",
+          "x": 70,
+          "y": 1780,
+          "width": 760,
+          "height": 820,
+          "placeholder": "#24304D"
+        }
+      ],
+      "decorations": [
+        {
+          "type": "circle",
+          "cx": 90,
+          "cy": 90,
+          "r": 5,
+          "color": "#F5F1E6",
+          "opacity": 0.5
+        },
+        {
+          "type": "circle",
+          "cx": 180,
+          "cy": 150,
+          "r": 3,
+          "color": "#F5F1E6",
+          "opacity": 0.5
+        },
+        {
+          "type": "circle",
+          "cx": 760,
+          "cy": 110,
+          "r": 4,
+          "color": "#F5F1E6",
+          "opacity": 0.5
+        },
+        {
+          "type": "circle",
+          "cx": 820,
+          "cy": 260,
+          "r": 3,
+          "color": "#F5F1E6",
+          "opacity": 0.5
+        },
+        {
+          "type": "circle",
+          "cx": 120,
+          "cy": 2560,
+          "r": 4,
+          "color": "#F5F1E6",
+          "opacity": 0.5
+        },
+        {
+          "type": "circle",
+          "cx": 760,
+          "cy": 2580,
+          "r": 5,
+          "color": "#F5F1E6",
+          "opacity": 0.5
+        },
+        {
+          "type": "circle",
+          "cx": 300,
+          "cy": 2510,
+          "r": 3,
+          "color": "#F5F1E6",
+          "opacity": 0.5
+        },
+        {
+          "type": "circle",
+          "cx": 520,
+          "cy": 2590,
+          "r": 4,
+          "color": "#F5F1E6",
+          "opacity": 0.5
+        }
+      ],
+      "overlays": [
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 80,
+          "width": 760,
+          "height": 820,
+          "lineWidth": 3,
+          "color": "#E7C873"
+        },
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 930,
+          "width": 760,
+          "height": 820,
+          "lineWidth": 3,
+          "color": "#E7C873"
+        },
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 1780,
+          "width": 760,
+          "height": 820,
+          "lineWidth": 3,
+          "color": "#E7C873"
+        }
+      ]
+    },
+    "4": {
+      "canvas": {
+        "width": 900,
+        "height": 2700,
+        "background": "#121A2E"
+      },
+      "slots": [
+        {
+          "source": "frame-1",
+          "x": 70,
+          "y": 90,
+          "width": 760,
+          "height": 580,
+          "placeholder": "#24304D"
+        },
+        {
+          "source": "frame-2",
+          "x": 70,
+          "y": 700,
+          "width": 760,
+          "height": 580,
+          "placeholder": "#24304D"
+        },
+        {
+          "source": "frame-3",
+          "x": 70,
+          "y": 1310,
+          "width": 760,
+          "height": 580,
+          "placeholder": "#24304D"
+        },
+        {
+          "source": "frame-4",
+          "x": 70,
+          "y": 1920,
+          "width": 760,
+          "height": 580,
+          "placeholder": "#24304D"
+        }
+      ],
+      "decorations": [
+        {
+          "type": "circle",
+          "cx": 90,
+          "cy": 90,
+          "r": 5,
+          "color": "#F5F1E6",
+          "opacity": 0.5
+        },
+        {
+          "type": "circle",
+          "cx": 180,
+          "cy": 150,
+          "r": 3,
+          "color": "#F5F1E6",
+          "opacity": 0.5
+        },
+        {
+          "type": "circle",
+          "cx": 760,
+          "cy": 110,
+          "r": 4,
+          "color": "#F5F1E6",
+          "opacity": 0.5
+        },
+        {
+          "type": "circle",
+          "cx": 820,
+          "cy": 260,
+          "r": 3,
+          "color": "#F5F1E6",
+          "opacity": 0.5
+        },
+        {
+          "type": "circle",
+          "cx": 120,
+          "cy": 2560,
+          "r": 4,
+          "color": "#F5F1E6",
+          "opacity": 0.5
+        },
+        {
+          "type": "circle",
+          "cx": 760,
+          "cy": 2580,
+          "r": 5,
+          "color": "#F5F1E6",
+          "opacity": 0.5
+        },
+        {
+          "type": "circle",
+          "cx": 300,
+          "cy": 2510,
+          "r": 3,
+          "color": "#F5F1E6",
+          "opacity": 0.5
+        },
+        {
+          "type": "circle",
+          "cx": 520,
+          "cy": 2590,
+          "r": 4,
+          "color": "#F5F1E6",
+          "opacity": 0.5
+        }
+      ],
+      "overlays": [
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 90,
+          "width": 760,
+          "height": 580,
+          "lineWidth": 3,
+          "color": "#E7C873"
+        },
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 700,
+          "width": 760,
+          "height": 580,
+          "lineWidth": 3,
+          "color": "#E7C873"
+        },
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 1310,
+          "width": 760,
+          "height": 580,
+          "lineWidth": 3,
+          "color": "#E7C873"
+        },
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 1920,
+          "width": 760,
+          "height": 580,
+          "lineWidth": 3,
+          "color": "#E7C873"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "version": 2,
+  "id": "jendela-pagi",
+  "name": "Jendela Pagi",
+  "isNew": true,
+  "variants": {
+    "3": {
+      "canvas": {
+        "width": 900,
+        "height": 2700,
+        "background": "#EAF2F8"
+      },
+      "slots": [
+        {
+          "source": "frame-1",
+          "x": 70,
+          "y": 80,
+          "width": 760,
+          "height": 820,
+          "placeholder": "#D5E3F0"
+        },
+        {
+          "source": "frame-2",
+          "x": 70,
+          "y": 930,
+          "width": 760,
+          "height": 820,
+          "placeholder": "#D5E3F0"
+        },
+        {
+          "source": "frame-3",
+          "x": 70,
+          "y": 1780,
+          "width": 760,
+          "height": 820,
+          "placeholder": "#D5E3F0"
+        }
+      ],
+      "decorations": [
+        {
+          "type": "line",
+          "x1": 70,
+          "y1": 80,
+          "x2": 70,
+          "y2": 2620,
+          "lineWidth": 2,
+          "color": "#6E93B8",
+          "opacity": 0.35
+        },
+        {
+          "type": "line",
+          "x1": 830,
+          "y1": 80,
+          "x2": 830,
+          "y2": 2620,
+          "lineWidth": 2,
+          "color": "#6E93B8",
+          "opacity": 0.35
+        },
+        {
+          "type": "circle",
+          "cx": 110,
+          "cy": 110,
+          "r": 46,
+          "color": "#F4C95D",
+          "opacity": 0.4
+        }
+      ],
+      "overlays": [
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 80,
+          "width": 760,
+          "height": 820,
+          "lineWidth": 4,
+          "color": "#6E93B8"
+        },
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 930,
+          "width": 760,
+          "height": 820,
+          "lineWidth": 4,
+          "color": "#6E93B8"
+        },
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 1780,
+          "width": 760,
+          "height": 820,
+          "lineWidth": 4,
+          "color": "#6E93B8"
+        }
+      ]
+    },
+    "4": {
+      "canvas": {
+        "width": 900,
+        "height": 2700,
+        "background": "#EAF2F8"
+      },
+      "slots": [
+        {
+          "source": "frame-1",
+          "x": 70,
+          "y": 90,
+          "width": 760,
+          "height": 580,
+          "placeholder": "#D5E3F0"
+        },
+        {
+          "source": "frame-2",
+          "x": 70,
+          "y": 700,
+          "width": 760,
+          "height": 580,
+          "placeholder": "#D5E3F0"
+        },
+        {
+          "source": "frame-3",
+          "x": 70,
+          "y": 1310,
+          "width": 760,
+          "height": 580,
+          "placeholder": "#D5E3F0"
+        },
+        {
+          "source": "frame-4",
+          "x": 70,
+          "y": 1920,
+          "width": 760,
+          "height": 580,
+          "placeholder": "#D5E3F0"
+        }
+      ],
+      "decorations": [
+        {
+          "type": "line",
+          "x1": 70,
+          "y1": 80,
+          "x2": 70,
+          "y2": 2620,
+          "lineWidth": 2,
+          "color": "#6E93B8",
+          "opacity": 0.35
+        },
+        {
+          "type": "line",
+          "x1": 830,
+          "y1": 80,
+          "x2": 830,
+          "y2": 2620,
+          "lineWidth": 2,
+          "color": "#6E93B8",
+          "opacity": 0.35
+        },
+        {
+          "type": "circle",
+          "cx": 110,
+          "cy": 110,
+          "r": 46,
+          "color": "#F4C95D",
+          "opacity": 0.4
+        }
+      ],
+      "overlays": [
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 90,
+          "width": 760,
+          "height": 580,
+          "lineWidth": 4,
+          "color": "#6E93B8"
+        },
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 700,
+          "width": 760,
+          "height": 580,
+          "lineWidth": 4,
+          "color": "#6E93B8"
+        },
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 1310,
+          "width": 760,
+          "height": 580,
+          "lineWidth": 4,
+          "color": "#6E93B8"
+        },
+        {
+          "type": "stroke",
+          "x": 70,
+          "y": 1920,
+          "width": 760,
+          "height": 580,
+          "lineWidth": 4,
+          "color": "#6E93B8"
+        }
+      ]
+    }
+  }
+}

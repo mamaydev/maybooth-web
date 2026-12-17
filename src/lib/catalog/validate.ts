@@ -1,4 +1,12 @@
 import {
+  flipbookCovers,
+  videoBackgrounds,
+  validateFlipbookCover,
+  validateVideoBackground,
+  type FlipbookCoverSpec,
+  type VideoBackgroundSpec
+} from '../flipbook/spec';
+import {
   validateBackdrop,
   validateFilter,
   validatePaper,
@@ -12,8 +20,17 @@ import type { Catalog } from './types';
 export const CATALOG_SCHEMA_VERSION = 1;
 export const CATALOG_STRIP_SPEC = 2;
 export const CATALOG_LOOK_SPEC = 1;
+export const CATALOG_FLIPBOOK_COVER_SPEC = 1;
+export const CATALOG_VIDEO_BACKGROUND_SPEC = 1;
 
-const KINDS = ['strip_design', 'paper', 'filter', 'background'] as const;
+const KINDS = [
+  'strip_design',
+  'paper',
+  'filter',
+  'background',
+  'flipbook_cover',
+  'video_background'
+] as const;
 type CatalogKind = (typeof KINDS)[number];
 const SLUG_PATTERN = /^[a-z0-9-]+$/;
 
@@ -42,6 +59,14 @@ export function validateCatalogResponse(value: unknown): Catalog | null {
     ) {
       return null;
     }
+    const coverSpecVersion =
+      value.renderer.flipbook_cover_spec === undefined
+        ? null
+        : value.renderer.flipbook_cover_spec;
+    const backgroundSpecVersion =
+      value.renderer.video_background_spec === undefined
+        ? null
+        : value.renderer.video_background_spec;
     if (!Array.isArray(value.items) || value.items.length === 0) {
       return null;
     }
@@ -50,6 +75,8 @@ export function validateCatalogResponse(value: unknown): Catalog | null {
     const papers: PaperSpec[] = [];
     const filters: FilterSpec[] = [];
     const backdrops: BackdropSpec[] = [];
+    const covers: FlipbookCoverSpec[] = [];
+    const videoBackgroundsList: VideoBackgroundSpec[] = [];
     const seen = new Set<string>();
 
     for (const raw of value.items) {
@@ -104,12 +131,30 @@ export function validateCatalogResponse(value: unknown): Catalog | null {
           return null;
         }
         filters.push(filter);
-      } else {
+      } else if (kind === 'background') {
         const backdrop = validateBackdrop(spec);
         if (backdrop.id !== slug || backdrop.name !== name) {
           return null;
         }
         backdrops.push(backdrop);
+      } else if (kind === 'flipbook_cover') {
+        if (coverSpecVersion !== CATALOG_FLIPBOOK_COVER_SPEC) {
+          return null;
+        }
+        const cover = validateFlipbookCover(spec);
+        if (cover.id !== slug || cover.name !== name) {
+          return null;
+        }
+        covers.push(cover);
+      } else {
+        if (backgroundSpecVersion !== CATALOG_VIDEO_BACKGROUND_SPEC) {
+          return null;
+        }
+        const background = validateVideoBackground(spec);
+        if (background.id !== slug || background.name !== name) {
+          return null;
+        }
+        videoBackgroundsList.push(background);
       }
     }
 
@@ -132,6 +177,9 @@ export function validateCatalogResponse(value: unknown): Catalog | null {
       papers,
       filters,
       backdrops,
+      covers: covers.length > 0 ? covers : flipbookCovers,
+      videoBackgrounds:
+        videoBackgroundsList.length > 0 ? videoBackgroundsList : videoBackgrounds,
       source: 'api'
     };
   } catch {
