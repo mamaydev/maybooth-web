@@ -1,12 +1,11 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, type Component } from 'svelte';
 
   import { loadCatalog } from './lib/catalog/api';
   import { builtinCatalog } from './lib/catalog/builtin';
   import type { Catalog } from './lib/catalog/types';
   import Booth from './lib/components/Booth.svelte';
   import FeedbackDialog from './lib/components/FeedbackDialog.svelte';
-  import FlipbookScreen from './lib/components/FlipbookScreen.svelte';
   import ModeSelect from './lib/components/ModeSelect.svelte';
   import RoomEntry from './lib/components/RoomEntry.svelte';
   import RoomScreen from './lib/components/RoomScreen.svelte';
@@ -62,6 +61,19 @@
   let route = $state<Route>(routeFromLocation());
   let catalog = $state.raw<Catalog>(builtinCatalog);
   let feedbackOpen = $state(false);
+  let FlipbookScreen = $state.raw<Component<{ catalog: Catalog; onback: () => void }> | null>(null);
+
+  $effect(() => {
+    if (route.kind === 'flipbook' && !FlipbookScreen) {
+      void import('./lib/components/FlipbookScreen.svelte')
+        .then((module) => {
+          FlipbookScreen = module.default;
+        })
+        .catch(() => {
+          FlipbookScreen = null;
+        });
+    }
+  });
 
   const pageTitle = $derived.by(() => {
     if (route.kind === 'flipbook') {
@@ -129,7 +141,11 @@
 {:else if route.kind === 'booth'}
   <Booth initialInput={route.mode} {catalog} onback={goHome} />
 {:else if route.kind === 'flipbook'}
-  <FlipbookScreen {catalog} onback={goHome} />
+  {#if FlipbookScreen}
+    <FlipbookScreen {catalog} onback={goHome} />
+  {:else}
+    <p role="status">Memuat flipbook…</p>
+  {/if}
 {:else if route.kind === 'room-entry'}
   <RoomEntry mode="create" onenter={enterRoom} onback={goHome} />
 {:else}
